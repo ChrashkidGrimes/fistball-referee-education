@@ -161,6 +161,12 @@ function fbMark(obj, fromPpt) {
   return ' <span class="badge de" title="' +
     esc(t(fromPpt ? "transPpt" : "transMissing")) + '">de</span>';
 }
+/* Eigenbeiträge (origin "own") tragen bis zur fachlichen Freigabe ein Badge */
+function ownMark(b) {
+  return b.origin === "own"
+    ? ' <span class="badge own" title="' + esc(t("ownTitle")) + '">' + esc(t("ownBadge")) + "</span>"
+    : "";
+}
 /* Ausgeschriebener Stufenname, kommt aus der Sprachdatei */
 function lvlName(lvl) { return t("lvl" + lvl + "Name"); }
 /* Antwortliste in der aktiven Sprache */
@@ -477,7 +483,7 @@ function viewLevel(lvl) {
 function blockHtml(b) {
   var x = esc(localized(b.x));
   var h = localized(b.h);
-  var mark = fbMark(b.x, b.origin === "ppt");
+  var mark = fbMark(b.x, b.origin === "ppt") + ownMark(b);
 
   if (b.t === "rule") {
     return '<div class="blk rule">' +
@@ -513,6 +519,15 @@ function blockHtml(b) {
       esc(h) + '" loading="lazy">' +
       "<figcaption>" + (h ? "<b>" + esc(h) + "</b> " : "") + x + mark + fbMark(b.src, b.origin === "ppt") +
       "</figcaption></figure>";
+  }
+  if (b.t === "anim") {
+    /* SVG mit eingebetteter CSS-Animation; ohne Text im Bild, die
+       Schritte stehen zweisprachig in der Bildunterschrift */
+    var steps = (localized(b.steps) || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+    return '<figure class="blk figure anim"><img src="assets/img/' + esc(b.src) + '.svg" alt="' +
+      esc(h) + '" loading="lazy">' +
+      "<figcaption><b>" + esc(h) + "</b>" + mark + (b.x ? " " + x : "") +
+      (steps ? '<ol class="anim-steps">' + steps + "</ol>" : "") + "</figcaption></figure>";
   }
   if (b.t === "table") {
     var head = "<tr>" + localized(b.tbl.head).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
