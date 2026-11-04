@@ -1,55 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img">
 <style>
-  /* Zyklus 10 s: 0–3,6 s Anlauf, Sprung, Landung; 3,6–6,0 s Schritt 1; 6,0–8,4 s Schritt 2; Rest Pause */
-  .s{opacity:0;animation:an 10s infinite}
+  /* Zyklus 6,4 s: Schritt 1 0–2,4 s; Schritt 2 2,4–4,8 s; Rest Pause */
+  .s{opacity:0;animation:an 6.4s infinite}
   .s[data-step="2"]{animation-delay:2.4s}
-  @keyframes an{0%{opacity:0}36%{opacity:0}38%{opacity:1}58%{opacity:1}60%{opacity:0}100%{opacity:0}}
-  .srv{transform:translate(113px,272px);animation:srv 10s infinite}
-  @keyframes srv{
-    0%{transform:translate(340px,276px) scale(1);opacity:0}
-    3%{opacity:1}
-    8%{transform:translate(340px,276px) scale(1)}
-    24%{transform:translate(210px,276px) scale(1)}
-    29%{transform:translate(160px,274px) scale(1.22)}
-    34%{transform:translate(113px,272px) scale(1)}
-    96%{transform:translate(113px,272px) scale(1);opacity:1}
-    100%{transform:translate(113px,272px) scale(1);opacity:0}}
-  .shd{transform:translate(113px,272px);animation:shd 10s infinite}
-  @keyframes shd{
-    0%{transform:translate(340px,276px);opacity:0}
-    3%{opacity:1}
-    8%{transform:translate(340px,276px)}
-    24%{transform:translate(210px,276px)}
-    33%{opacity:1}
-    34%{transform:translate(113px,272px)}
-    37%{opacity:0}
-    100%{transform:translate(113px,272px);opacity:0}}
-  .rf{opacity:0;animation:rf 10s infinite}
-  @keyframes rf{0%{opacity:1}23%{opacity:1}24%{opacity:0}100%{opacity:0}}
-  .rfa{animation:alt .36s infinite}
-  .rfb{animation:alt .36s infinite .18s}
-  @keyframes alt{0%{opacity:1}49%{opacity:1}50%{opacity:0}100%{opacity:0}}
-  .land{animation:land 10s infinite}
-  @keyframes land{0%{opacity:0}33%{opacity:0}34%{opacity:1}96%{opacity:1}100%{opacity:0}}
-  .ball{opacity:0;animation:ball 10s infinite}
-  @keyframes ball{
-    0%{opacity:0;transform:translate(160px,258px)}
-    27%{opacity:0;transform:translate(160px,258px)}
-    28%{opacity:1;transform:translate(160px,258px)}
-    34%{opacity:1;transform:translate(-20px,236px)}
-    35%{opacity:0;transform:translate(-20px,236px)}
-    100%{opacity:0;transform:translate(-20px,236px)}}
+  @keyframes an{0%{opacity:0}2%{opacity:1}35.5%{opacity:1}37.5%{opacity:0}100%{opacity:0}}
   .court{fill:#e6f4ec}
-  .ln{stroke:#1c7c46;fill:none}
   .band{fill:#1c7c46}
-  .net{stroke:#25276A;stroke-width:3}
   .pl{fill:#5c6070}
   .leg{fill:#8b8f9c}
-  .ref circle{fill:#25276A;stroke:#fff;stroke-width:3}
-  .ref text,.tag text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
+  .tag text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
   .tag circle{fill:#25276A}
   .frame{fill:none;stroke:#c9ccd6;stroke-width:2}
-  .cone{fill:#3d40a0;fill-opacity:.18;stroke:#3d40a0;stroke-opacity:.4}
   .ring{fill:none;stroke:#9a6b00;stroke-width:4}
   .hl{fill:none;stroke:#9a6b00;stroke-width:5}
   .num circle{fill:#9a6b00}.num text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
@@ -59,101 +20,54 @@
   .badm{fill:#b3261e;font:bold 50px Arial,sans-serif;text-anchor:middle}
   @media (prefers-reduced-motion: reduce){
     .s{animation:none;opacity:1}
-    .srv{animation:none;transform:translate(113px,272px);opacity:1}
-    .shd{animation:none;opacity:0}
-    .land{animation:none;opacity:1}
-    .rf,.ball{animation:none;opacity:0}
   }
 </style>
 <defs>
-  <clipPath id="w1"><rect x="410" y="15" width="380" height="200" rx="10"/></clipPath>
-  <clipPath id="w2"><rect x="410" y="235" width="380" height="200" rx="10"/></clipPath>
+  <clipPath id="w"><rect width="380" height="260" rx="10"/></clipPath>
 </defs>
-<rect width="800" height="450" fill="#fff"/>
-
-<!-- Ausschnitt Angabefeld (1 m = 30 px): Mittellinie/Leine x=40, 3-m-Linie x=130, 6 m x=220, Seitenlinie y=70 -->
-<rect class="court" x="0" y="70" width="370" height="380"/>
-<line class="ln" x1="0" y1="70" x2="370" y2="70" stroke-width="3"/>
-<line class="ln" x1="40" y1="70" x2="40" y2="450" stroke-width="3"/>
-<line class="ln" x1="130" y1="70" x2="130" y2="450" stroke-width="5"/>
-<line class="ln" x1="370" y1="70" x2="370" y2="450" stroke-width="2" stroke-dasharray="6 6" stroke-opacity=".5"/>
-<line class="net" x1="40" y1="56" x2="40" y2="450"/>
-<circle cx="40" cy="56" r="6" fill="#25276A"/>
-
-<!-- Anschlaeger: Anlauf, Sprung, Landung (hinterer Fuss mit der Spitze auf der Linie) -->
-<ellipse class="shd" cx="0" cy="0" rx="18" ry="30" fill="#000" fill-opacity=".12"/>
-<g class="land">
-  <ellipse class="pl" cx="88" cy="262" rx="12" ry="6"/>
-  <ellipse class="pl" cx="142" cy="282" rx="12" ry="6"/>
-</g>
-<g class="srv">
-  <g class="rf">
-    <ellipse class="pl rfa" cx="-18" cy="-11" rx="12" ry="6"/>
-    <ellipse class="pl rfb" cx="18" cy="11" rx="12" ry="6"/>
-  </g>
-  <ellipse class="pl" cx="0" cy="0" rx="12" ry="26"/>
-  <circle cx="-1" cy="0" r="10" fill="#454957"/>
-</g>
-<circle class="ball" cx="0" cy="0" r="9" fill="#fff" stroke="#5c6070" stroke-width="3"/>
-
-<!-- Schritt 1: Schiedsrichter an der 3-m-Linie -->
-<g class="s" data-step="1">
-  <polygon class="cone" points="130,40 112,304 150,304"/>
-  <circle class="ring" cx="134" cy="282" r="25"/>
-  <rect class="hl" x="410" y="15" width="380" height="200" rx="10"/>
-</g>
-<!-- Schritt 2: Schiedsrichter bei 6 m -->
-<g class="s" data-step="2">
-  <polygon class="cone" points="220,40 114,292 154,304"/>
-  <circle class="ring" cx="134" cy="282" r="25"/>
-  <rect class="hl" x="410" y="235" width="380" height="200" rx="10"/>
-</g>
-
-<!-- Schiedsrichter -->
-<g class="ref"><circle cx="130" cy="36" r="22"/><text x="130" y="45">1</text></g>
-<g class="ref"><circle cx="220" cy="36" r="22"/><text x="220" y="45">2</text></g>
+<rect width="800" height="300" fill="#fff"/>
 
 <!-- Fenster 1: Blick entlang der Linie -->
-<g clip-path="url(#w1)">
-  <rect x="410" y="15" width="380" height="40" fill="#eef0f4"/>
-  <rect class="court" x="410" y="55" width="380" height="160"/>
-  <polygon class="band" points="582,215 618,215 601,55 599,55"/>
-  <g class="land">
-    <polygon class="leg" points="648,15 672,15 676,132 652,132"/>
-    <path class="pl" d="M646,152 L708,152 Q716,152 712,143 Q706,135 690,133 L674,124 L650,124 Q642,126 642,138 Z"/>
-    <polygon class="leg" points="534,15 558,15 560,108 538,108"/>
-    <path class="pl" d="M528,130 L590,130 Q598,130 594,121 Q588,113 572,111 L557,103 L535,103 Q527,105 527,117 Z"/>
+<g transform="translate(13,20)">
+  <g clip-path="url(#w)">
+    <rect width="380" height="40" fill="#eef0f4"/>
+    <rect class="court" y="40" width="380" height="220"/>
+    <polygon class="band" points="164,260 216,260 191,40 189,40"/>
+    <polygon class="leg" points="238,0 262,0 266,117 242,117"/>
+    <path class="pl" d="M236,137 L298,137 Q306,137 302,128 Q296,120 280,118 L264,109 L240,109 Q232,111 232,123 Z"/>
+    <polygon class="leg" points="124,0 148,0 150,93 128,93"/>
+    <path class="pl" d="M118,115 L180,115 Q188,115 184,106 Q178,98 162,96 L147,88 L125,88 Q117,90 117,102 Z"/>
+  </g>
+  <rect class="frame" width="380" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+  <g class="s" data-step="1">
+    <rect class="hl" width="380" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+    <circle class="ring" cx="184" cy="97" r="16"/>
+    <circle class="ok" cx="50" cy="212" r="32"/>
+    <polyline class="okm" points="34,213 46,225 67,200"/>
   </g>
 </g>
-<rect class="frame" x="410" y="15" width="380" height="200" rx="10"/>
-<g class="tag"><circle cx="438" cy="43" r="20"/><text x="438" y="52">1</text></g>
 
 <!-- Fenster 2: schraeger Blick -->
-<g clip-path="url(#w2)">
-  <rect x="410" y="235" width="380" height="40" fill="#eef0f4"/>
-  <rect class="court" x="410" y="275" width="380" height="160"/>
-  <polygon class="band" points="790,392 790,424 560,276 560,275"/>
-  <g class="land">
-    <polygon class="leg" points="738,235 760,235 764,338 744,338"/>
-    <ellipse class="pl" cx="752" cy="342" rx="30" ry="11" transform="rotate(-28 752 342)"/>
-    <polygon class="leg" points="634,235 664,235 674,368 648,374"/>
-    <path class="pl" d="M640,392 C624,388 626,368 646,361 L690,344 C705,338 714,346 708,357 C702,367 688,373 674,381 C661,389 651,394 640,392 Z"/>
+<g transform="translate(407,20)">
+  <g clip-path="url(#w)">
+    <rect width="380" height="40" fill="#eef0f4"/>
+    <rect class="court" y="40" width="380" height="220"/>
+    <polygon class="band" points="380,157 380,189 150,41 150,40"/>
+    <polygon class="leg" points="328,0 350,0 354,103 334,103"/>
+    <ellipse class="pl" cx="342" cy="107" rx="30" ry="11" transform="rotate(-28 342 107)"/>
+    <polygon class="leg" points="224,0 254,0 264,133 238,139"/>
+    <path class="pl" d="M230,157 C214,153 216,133 236,126 L280,109 C295,103 304,111 298,122 C292,132 278,138 264,146 C251,154 241,159 230,157 Z"/>
   </g>
-</g>
-<rect class="frame" x="410" y="235" width="380" height="200" rx="10"/>
-<g class="tag"><circle cx="438" cy="263" r="20"/><text x="438" y="272">2</text></g>
-
-<!-- Ergebnis je Schritt -->
-<g class="s" data-step="1">
-  <g class="num"><circle cx="438" cy="43" r="20"/><text x="438" y="52">1</text></g>
-  <circle class="ring" cx="594" cy="127" r="16"/>
-  <circle class="ok" cx="460" cy="167" r="32"/>
-  <polyline class="okm" points="444,168 456,180 477,155"/>
-</g>
-<g class="s" data-step="2">
-  <g class="num"><circle cx="438" cy="263" r="20"/><text x="438" y="272">2</text></g>
-  <circle class="ring" cx="702" cy="354" r="18"/>
-  <circle class="bad" cx="460" cy="387" r="32"/>
-  <text class="badm" x="460" y="405">?</text>
+  <rect class="frame" width="380" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+  <g class="s" data-step="2">
+    <rect class="hl" width="380" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+    <circle class="ring" cx="292" cy="119" r="18"/>
+    <circle class="bad" cx="50" cy="212" r="32"/>
+    <text class="badm" x="50" y="230">?</text>
+  </g>
 </g>
 </svg>
