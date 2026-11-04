@@ -43,5 +43,32 @@ console.log('\n== Darstellung ==');
   ok(/Test animation/.test(fig2.textContent),'Titel englisch');
 }
 
+console.log('\n== Inhalte im Datenbestand ==');
+{
+  const w={}; new Function('window',fs.readFileSync(DIR+'/assets/js/data-content.js','utf8'))(w);
+  const C=w.IFA_CONTENT;
+  const ch=n=>C.find(c=>c.id===n).blocks;
+  const own=C.flatMap(c=>c.blocks).filter(b=>b.origin==='own');
+  const keys=['sr-grundposition','sr-angabe','anim-sprungangabe','sr-rueckschlag',
+              'anim-blick-angabe','anim-blick-rueckschlag','anim-blick-block'];
+  ok(own.map(b=>b.k).sort().join()===keys.slice().sort().join(),'genau die sieben Eigenbeitraege, ist: '+own.map(b=>b.k));
+  ok(own.every(b=>b.h&&b.h.de&&b.h.en),'jeder Eigenbeitrag hat zweisprachige Ueberschrift');
+  ok(own.filter(b=>b.t==='note').every(b=>b.x.de&&b.x.en),'jede eigene Erlaeuterung ist zweisprachig');
+  ok(own.filter(b=>b.t==='anim').every(b=>b.steps.de.length&&b.steps.de.length===b.steps.en.length),
+     'jede Animation hat gleich viele Schritte in beiden Sprachen');
+  const nachKey=(blocks,k)=>blocks[blocks.findIndex(b=>b.k===k)-1];
+  const i924=ch(9).findIndex(b=>b.n==='9.2.4');
+  ok(ch(9).slice(i924+1,i924+5).map(b=>b.k).join()==='sr-grundposition,sr-angabe,anim-sprungangabe,sr-rueckschlag',
+     'Kap. 9: vier Bloecke direkt nach Regel 9.2.4');
+  ok(nachKey(ch(6),'anim-blick-angabe').h.de==='Standort je nach Angabetyp','Kap. 6: Blickfolge nach „Standort je nach Angabetyp“');
+  ok(nachKey(ch(7),'anim-blick-rueckschlag').h.de==='Standort beim Rückschlag','Kap. 7: Blickfolge nach „Standort beim Rückschlag“');
+  ok(nachKey(ch(7),'anim-blick-block').h.de==='Blickfolge beim Block','Kap. 7: Animation nach „Blickfolge beim Block“');
+  const sr=own.filter(b=>b.k==='sr-angabe'||b.k==='sr-rueckschlag');
+  ok(sr.every(b=>/beide sind valide/.test(b.x.de)&&/both are valid/.test(b.x.en)),
+     'Angabe und Rueckschlag nennen beide Standorte als valide');
+  ok(/Schiedsrichterzone/.test(own.find(b=>b.k==='sr-grundposition').x.de),'Grundposition verweist auf die Schiedsrichterzone');
+  ok(/woanders/.test(own.find(b=>b.k==='anim-blick-block').steps.de[3]),'Block: Leine auch nach dem Ball weiter beobachten');
+}
+
 console.log('\n'+pass+' bestanden, '+fail+' fehlgeschlagen');
 process.exit(fail?1:0);

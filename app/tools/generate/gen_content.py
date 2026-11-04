@@ -269,6 +269,9 @@ for c in out:
             b['origin']='ppt'
     c['videos']=VIDEOS.get(c['id'],[]); c['slots']=SLOTS.get(c['id'],[])
 
+# Eigenbeiträge (origin 'own') – Standort und Blickfolge des Schiedsrichters
+import sr_standort
+sr_standort.apply(out)
 with io.open(APP+'/assets/js/data-content.js','w',encoding='utf-8') as f:
     f.write('/* Auto-generiert / auto-generated aus:\n'
             '   03d_IFA-Spielregeln-2025.pdf + 33d_IFA-Schulungsmappe-fuer-Schiedsrichter-2025.pdf (de)\n'
