@@ -62,7 +62,7 @@ console.log('\n== Pruefungsfragen ==');
 }
 
 console.log('\n== Videofragen-Vorlagen ==');
-ok(CL.every(c=>c.q&&c.a&&c.a.length===4),'Vorlagen unveraendert nutzbar');
+ok(CL.every(c=>c.q&&c.a&&(Array.isArray(c.a)?c.a:c.a.de).length===4),'Vorlagen unveraendert nutzbar');
 
 console.log('\n== Oberflaeche ==');
 {

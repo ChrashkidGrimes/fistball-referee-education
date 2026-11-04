@@ -224,10 +224,10 @@ function fmtDateTime(ms) {
 
 /* ---------- Daten -------------------------------------------------------- */
 var CONTENT = window.IFA_CONTENT || [];
-/* Videofragen werden nur aufgenommen, wenn eine Video-ID eingetragen ist –
+/* Videofragen werden nur aufgenommen, wenn eine Video-ID oder ein lokaler Clip (src) eingetragen ist –
    unfertige Vorlagen aus data-clips.js bleiben so folgenlos. */
 var CLIPS = (window.IFA_CLIPS || []).filter(function (q) {
-  return q.clip && q.clip.yt;
+  return q.clip && (q.clip.yt || q.clip.src);
 });
 var QUESTIONS = (window.IFA_QUESTIONS || []).concat(CLIPS);
 
@@ -531,11 +531,7 @@ function blockHtml(b) {
     }).join("");
     var media;
     if (isVid) {
-      var vsrc = "assets/" + esc(b.src);
-      media = '<video src="' + vsrc + '.mp4" poster="' + vsrc + '.jpg" muted playsinline loop controls ' +
-        'preload="metadata" data-slow="' + (b.slow || 4) + '"></video>' +
-        '<div class="vid-speed"><button type="button" data-speed="slow" class="on">' + esc(t("videoSlow")) +
-        '</button><button type="button" data-speed="real">' + esc(t("videoReal")) + "</button></div>";
+      media = videoHtml(b.src, b.slow);
     } else {
       media = '<img src="assets/img/' + esc(b.src) + '.svg" alt="' + esc(h) + '" loading="lazy">';
     }
@@ -551,6 +547,17 @@ function blockHtml(b) {
     return '<div class="blk tblwrap"><table class="data"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>";
   }
   return "";
+}
+
+/* Eigener Clip (4-fach Zeitlupe): Video mit Poster und Tempo-Knöpfen. Die
+   Hülle mit Klasse "vid" setzt der Aufrufer; der Klick-Handler auf
+   [data-speed] sucht sie über closest(".vid"). */
+function videoHtml(src, slow) {
+  var vsrc = "assets/" + esc(src);
+  return '<video src="' + vsrc + '.mp4" poster="' + vsrc + '.jpg" muted playsinline loop controls ' +
+    'preload="metadata" data-slow="' + (slow || 4) + '"></video>' +
+    '<div class="vid-speed"><button type="button" data-speed="slow" class="on">' + esc(t("videoSlow")) +
+    '</button><button type="button" data-speed="real">' + esc(t("videoReal")) + "</button></div>";
 }
 
 function viewChapter(lvl, chId) {
@@ -652,6 +659,10 @@ function startExam(lvl, name) {
    Der Ausschnitt startet bei start und stoppt bei end; über die
    Bedienelemente lässt er sich beliebig oft wiederholen. */
 function clipHtml(clip) {
+  if (clip && clip.src) {
+    return '<div class="qclip vid">' + videoHtml(clip.src, clip.slow) +
+      '<div class="cap">' + esc(t("clipHint")) + "</div></div>";
+  }
   if (!clip || !clip.yt) return "";
   var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(clip.yt) +
     "?start=" + (clip.start || 0) +
