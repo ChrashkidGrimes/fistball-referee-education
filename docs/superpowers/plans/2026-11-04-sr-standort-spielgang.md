@@ -630,3 +630,113 @@ Expected: alle grün (`docs.test.js` prüft die Testliste).
 git add README.md README.de.md app/README.md app/README.de.md OFFENE-PUNKTE.md
 git commit -m "Doku und offene Punkte: Standort und Blickfolge des Schiedsrichters"
 ```
+
+---
+
+## Revision vom 4. November 2026: Videos statt Animationen B–D
+
+Task 1–3 sind umgesetzt, Task 4 (Animation A) als Prototyp abgenommen bis auf die Draufsicht.
+**Task 5 entfällt** und wird durch R1–R5 ersetzt; Task 6 (Doku) wird zu R5. Grundlage: Abschnitt
+„Änderung vom 4. November 2026“ der Spec.
+
+### R1: Animation A ohne Draufsicht
+
+**Files:** Modify `app/assets/img/anim/sprungangabe.svg`
+
+- [ ] Draufsicht (linke Bildhälfte) und Anschläger-Bewegung entfernen. Die beiden Sichtfenster
+      nebeneinander auf `viewBox="0 0 800 300"` anordnen (je ~380 × 260), Schritt 1 und 2
+      wie bisher (Rahmen, Ziffer, Ring, Haken bzw. Fragezeichen), Schuhe von Beginn an sichtbar.
+      Zyklus 6,4 s: Schritt 1 0–2,4 s, Schritt 2 2,4–4,8 s, Pause.
+- [ ] `cd app/tests && node own-content.test.js | grep sprungangabe` → alle PASS.
+- [ ] Commit „Animation A: nur die beiden Sichtfenster“.
+
+### R2: Clips schneiden
+
+**Files:** Create `app/tools/video/clips.py`, `app/assets/video/*.mp4`, `app/assets/video/*.jpg`
+
+- [ ] `clips.py` enthält die Liste `CLIPS = [(name, quelle, start, dauer, poster_sek), …]` und
+      erzeugt für jeden Eintrag aus `../../../videos-roh/<quelle>`:
+      ```
+      ffmpeg -y -ss START -t DAUER -i QUELLE -an -map_metadata -1 -map_metadata:s:v -1 \
+        -vf scale=720:-2 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart NAME.mp4
+      ffmpeg -y -ss POSTER -i NAME.mp4 -frames:v 1 -q:v 4 NAME.jpg
+      ```
+      Fehlt `videos-roh/`, bricht das Skript mit klarer Meldung ab.
+- [ ] Clips (Namen = Dateinamen ohne Endung; Start/Dauer per Einzelbildsichtung festlegen,
+      Ausschnitt so knapp, dass die Szene vollständig ist):
+
+      | name | quelle (`PXL_20261010_…mp4`) | Hinweis |
+      |---|---|---|
+      | `block-114727` | `114727005` | Start 2,5, Dauer 8 (abgenommen) |
+      | `angabe-104526` | `104526509` | Sprungangabe bis kurz nach der Landung |
+      | `rueckschlag-105402` | `105402478` | Schlag bis Leinenberührung |
+      | `angabe-verdeckt-114414` | `114414323` | Angabe bis Landung |
+      | `pfosten-115110` | `115110857` | |
+      | `sr-pfosten-105001` | `105001151` | |
+      | `sr-pfosten-121025` | `121025535` | |
+      | `angabe-093401` | `093401709` | |
+      | `angabe-093754` | `093754974` | |
+      | `uebertritt-104741` | `104741677` | |
+      | `standbein-115959` | `115959263` | |
+      | `block-114926` | `114926750` | bis der Ball unter der Leine durch ist |
+      | `decke-121125` | `121125972` | Abwehr an die Decke bis über die Leine |
+- [ ] Prüfen: `ffprobe -show_entries format_tags` zeigt keine `location`; je Datei ≤ 2,5 MB;
+      Einzelbilder je Clip ansehen, dass die Szene vollständig ist.
+- [ ] Commit „Videoclips aus eigenen Aufnahmen (ohne Ton und Metadaten)“.
+
+### R3: Blocktyp `video`, Blickfolge als Video, Beispiele in Kap. 9
+
+**Files:** Modify `app/assets/js/app.js`, `app/assets/js/i18n.js`, `app/assets/css/app.css`,
+`app/tools/generate/sr_standort.py`, `app/tools/generate/gen_content.py` (SLOTS Kap. 9),
+`app/assets/js/data-content.js`, `app/tests/own-content.test.js`
+
+- [ ] Test zuerst (own-content.test.js): Darstellungstest mit eingespritztem
+      `{t:'video',origin:'own',k:'test-video',src:'video/test',slow:4,h,steps,at:[0,1]}` in Kap. 3:
+      `<video muted playsinline loop>` mit `src="assets/video/test.mp4"` und
+      `poster="assets/video/test.jpg"`; zwei Schalter „Zeitlupe“/„Normal“ (en: „Slow motion“/
+      „Real speed“); Klick auf „Normal“ setzt `playbackRate` 4, „Zeitlupe“ 1; Setzen von
+      `currentTime` auf 1,2 und Auslösen von `timeupdate` hebt den zweiten Schritt hervor (`li.on`).
+      Datenbestand: Schlüssel `anim-blick-*` ersetzt durch `video-blick-angabe`,
+      `video-blick-rueckschlag`, `video-blick-block`; dazu `video-angabe-verdeckt` (nach
+      `sr-angabe`), `video-pfosten` (nach `sr-rueckschlag`), `video-sr-pfosten` (Kap. 9, zwei
+      Clips als `src`-Liste oder zwei Blöcke); `at` gleich lang wie `steps.de`, aufsteigend;
+      jede `src` hat `.mp4` und `.jpg` unter `assets/video/`. Kap. 9 hat keinen Videoplatz mehr.
+- [ ] `app.js`: Zweig `if (b.t === "video")` analog `anim` (Figur, Bildunterschrift, Badge,
+      Schrittliste mit `data-t`), dazu ein delegierter Handler für die Schalter und ein
+      `timeupdate`-Listener je Video nach dem Rendern des Kapitels. Zeitlupenfaktor aus `b.slow`.
+- [ ] `sr_standort.py`: `ANIM_ANGABE`, `ANIM_RUECK`, `ANIM_BLOCK` → `video(...)` mit Clip,
+      `slow=4` und `at` (Block: `[2.3, 3.0, 3.7, 4.5]`, abgenommen; Angabe und Rückschlag
+      per Einzelbildsichtung). Neue Blöcke `video-angabe-verdeckt`, `video-pfosten`,
+      `video-sr-pfosten` mit zweisprachiger Überschrift und Bildunterschrift. Einfügestellen in
+      `EINFUEGEN` ergänzen; neue Blöcke hinter eigenen Blöcken verankern (`_passt` erlaubt dafür
+      einen Anker `{'k': …}`).
+- [ ] Videoplatz Kap. 9 aus `SLOTS` in `gen_content.py` und aus `data-content.js` entfernen.
+- [ ] `python3 sr_standort.py` (zweimal, zweiter Lauf ohne Änderung), dann
+      `cd app/tests && for f in *.test.js; do node $f | tail -1; done` → alles grün außer der
+      bekannten README-Liste in docs.test.js.
+- [ ] Im Browser prüfen (Kap. 6, 7, 9; Deutsch und Englisch; 375 px Breite).
+- [ ] Commit „Blickfolge als Video mit mitlaufender Schrittliste“.
+
+### R4: Videofragen mit lokalen Clips
+
+**Files:** Modify `app/assets/js/app.js` (`clipHtml`, Filter für Fragen mit Clip),
+`app/assets/js/data-clips.js`, `app/tests/questions.test.js` oder `own-content.test.js`
+
+- [ ] Test zuerst: eine Frage mit `clip:{src:'video/block-114727',slow:4}` ist im Pool, rendert
+      `<video>` mit Zeitlupe/Normal; eine mit leerem `yt` und ohne `src` bleibt draußen.
+- [ ] `clipHtml`: lokaler Zweig mit derselben Videodarstellung wie R3 (gemeinsame Funktion).
+- [ ] Neun Fragen nach der Bewertungstabelle der Spec, zweisprachig (`q`, `a` als `{de,en}`),
+      `origin: "draft"`, `ch` 6 bzw. 7, `ref` mit Regelfundstelle; vier Antworten, eine richtig.
+      Vorhandene YouTube-Vorlagen bleiben unverändert.
+- [ ] Alle Tests grün (außer README-Liste); Quiz im Browser einmal mit Entwurfsfragen durchspielen.
+- [ ] Commit „Videofragen aus eigenen Aufnahmen (Entwurf)“.
+
+### R5: Dokumentation und offene Punkte
+
+Wie Task 6, zusätzlich:
+- [ ] READMEs: Kennzahlen (Videos, Fragen inkl. Entwürfe), `app/tools/video/clips.py` und
+      `assets/video/` in der technischen Doku; Testliste und Prüfungszahlen aktualisieren.
+- [ ] `OFFENE-PUNKTE.md`: (a) Freigabe der Eigenbeiträge, (b) Freigabe der neun Videofragen,
+      (c) Rechte an den Aufnahmen (Ausschreibung, Vereine informieren, Löschung auf Wunsch),
+      (d) Foliensatztext „Blickfolge beim Block“ fragt nur nach dem Betreten des Gegenfeldes.
+- [ ] `cd app/tests && npm test` komplett grün. Commit.

@@ -82,7 +82,74 @@ ergänzt, damit eine Neugenerierung sie nicht verliert.
 
 Animation A wird zuerst als Prototyp gebaut und abgenommen; B bis D folgen im selben Stil.
 
+## Änderung vom 4. November 2026: Videos statt Animationen B–D
+
+Nach Abnahme des Prototyps von Animation A und Sichtung eigener Aufnahmen (22 Clips vom
+10. Oktober 2026, aus Schiedsrichtersicht, Pixel-Zeitlupe 120 fps → 4-fach verlangsamt) gilt:
+
+### Animation A
+
+Bleibt als SVG, aber **ohne die Draufsicht**: nur die beiden Sichtfenster (Blick entlang der
+3-m-Linie mit Haken, schräger Blick von 6 m mit Fragezeichen). Für die 6-m-Position gibt es keinen
+brauchbaren Clip.
+
+### Animationen B–D entfallen – Blickfolge als Video
+
+Blocktyp `video` statt `anim` für die Blickfolge. Unter dem Video steht die Schrittliste; während
+des Abspielens ist der aktuelle Schritt hervorgehoben (Zeitpunkte je Schritt in Sekunden der
+Datei). Schalter „Zeitlupe“ (Datei wie aufgenommen) und „Normal“ (`playbackRate` = Zeitlupenfaktor
+4; Standard ist „Normal“). Ohne Ton, `muted playsinline loop`, Vorschaubild.
+
+```js
+{t:'video', origin:'own', k, src:'video/<name>', slow:4, h, x?, steps?:{de,en}, at?:[sek, …]}
+```
+
+| Schlüssel | Clip | Ort | Schritte |
+|---|---|---|---|
+| `video-blick-angabe` | `104526509` Sprungangabe, gleichzeitiges Landen | Kap. 6 nach „Standort je nach Angabetyp“ | Landung → Leine → Feld |
+| `video-blick-rueckschlag` | `105402478` Rot berührt mit der Hand die Leine | Kap. 7 nach „Standort beim Rückschlag“ | Leine → Feld |
+| `video-blick-block` | `114727005` Blockspiel ohne Block (Ball an Rot, dann an die Hand von Orange, in die Leine, Punkt Rot) | Kap. 7 nach „Blickfolge beim Block“ | Füße → Leine → Ball → Leine weiter |
+| `video-angabe-verdeckt` | `114414323` von der 3-m-Linie, kein Übertritt, ein Fuß verdeckt die Sicht | Kap. 9 nach „Standort bei der Angabe“ | – |
+| `video-pfosten` | `115110857` Pfosten verdeckt die Sicht | Kap. 9 nach „Wechsel auf die Gegenseite“ | – |
+| Videoplatz Kap. 9 | `105001151`, `121025535` Schiedsrichter am Pfosten | ersetzt den Platzhalter „Positionierung des Schiedsrichters am Pfosten“ | – |
+
+Schritt 1 der Blockfolge lautet: „Füße: Behindert ein Blockbeteiligter beim Absprung oder bei der
+Landung den Gegenspieler? Das Betreten des Gegenfeldes allein ist kein Fehler.“
+
+### Videofragen
+
+Lokale Clips im bestehenden Mechanismus von `data-clips.js` (`clip: {src, slow}` neben
+`clip: {yt, start, end}`), mit Zeitlupe/Normal. Neue Fragen tragen `origin: "draft"` bis zur
+Freigabe; Bewertung durch den Nutzer:
+
+| Clip | Bewertung |
+|---|---|
+| `093401709` | Standangabe, kein Übertritt – kein Fehler |
+| `093754974` | Sprungangabe, Landung vor der Linie – kein Fehler |
+| `104526509` | Sprungangabe, gleichzeitiges Landen – kein Fehler |
+| `104741677` | Übertritt – Punkt für den Gegner |
+| `115959263` | Standbein verlässt leicht den Boden, kein Übertritt – kein Fehler |
+| `114727005` | kein Block; Ball an Rot, dann an die Hand von Orange, in die Leine – Punkt Rot |
+| `114926750` | kein Block; Ball an Rot, dann an die Hand von Orange, unter der Leine – Punkt Rot |
+| `105402478` | Rot berührt mit der Hand die Leine – Punkt Schwarz |
+| `121125972` | Abwehr an die Decke, danach über die Leine – Punkt Schwarz |
+| `104852094`, `105639920`, `121046061` | Blockversuch ohne Besonderheit (nicht verwendet) |
+
+`114819008` entfällt (zu nah am Pfosten). `093940744`, `104800378`, `113813209`, `114433686`,
+`114509253`: unbewertet, nicht verwendet.
+
+### Aufbereitung
+
+Rohdateien in `videos-roh/` (nicht im Repository). Ein Skript schneidet je Clip den Ausschnitt,
+entfernt Ton und **alle Metadaten (die Rohdateien enthalten GPS-Koordinaten)**, skaliert auf
+720 px Breite (H.264, `+faststart`) und erzeugt ein Vorschaubild. Ziel: 1–2 MB je Clip.
+
+### Rechte
+
+Erkennbare Spieler und Schiedsrichter eines öffentlichen Turniers. Offener Punkt in
+`OFFENE-PUNKTE.md`: Ausschreibung prüfen, Vereine informieren, Löschung auf Wunsch.
+
 ## Nicht Teil dieser Änderung
 
-Prüfungsfragen zum Thema, der leere Videoplatz „Positionierung des Schiedsrichters am Pfosten“ in
-Kap. 9, die Aufteilung zweier Schiedsrichter in der Halle.
+Die Aufteilung zweier Schiedsrichter in der Halle. Die Änderung des Foliensatztextes
+„Blickfolge beim Block“ (fragt nur nach dem Betreten des Gegenfeldes) – als offener Punkt vermerkt.

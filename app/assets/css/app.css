@@ -137,6 +137,14 @@ h3{font-size:16px;margin:0 0 6px}
 .figure{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
 .figure img{border-radius:6px;max-height:400px;width:auto}
 .figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left}
+.figure.anim img{width:100%;max-height:none}
+.anim-steps{margin:8px 0 0;padding-left:22px}
+.anim-steps li{margin:2px 0;padding:2px 6px;border-radius:6px;transition:background .15s}
+.anim-steps li.on{background:var(--warn-bg);color:var(--ink);font-weight:600}
+.figure.vid video{width:100%;max-height:70vh;border-radius:6px;background:#000;display:block;margin:0 auto}
+.vid-speed{display:flex;gap:6px;margin:8px 0 0}
+.vid-speed button{font:inherit;font-size:12.5px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ifa-blue);cursor:pointer}
+.vid-speed button.on{background:var(--ifa-blue);border-color:var(--ifa-blue);color:#fff}
 
 .tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
 table.data{border-collapse:collapse;width:100%;font-size:13px}
@@ -175,6 +183,8 @@ table.data tbody tr:nth-child(even){background:#fafbfe}
 .qclip .fr{position:relative;padding-top:56.25%;background:#000}
 .qclip .fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .qclip .cap{padding:8px 13px;font-size:13px;color:var(--muted)}
+.qclip.vid video{width:100%;max-height:60vh;background:#000;display:block}
+.qclip.vid .vid-speed{margin:8px 13px 0}
 
 .opts{display:flex;flex-direction:column;gap:9px}
 .opt{
@@ -208,6 +218,7 @@ table.data tbody tr:nth-child(even){background:#fafbfe}
 .badge.lock{background:#eceef5;color:var(--muted)}
 .badge.draft{background:#efe7fb;color:#5b3a9e}
 .badge.de{background:#eceef5;color:var(--muted);font-size:10px;letter-spacing:.08em;cursor:help}
+.badge.own{background:var(--warn-bg);color:var(--warn);font-size:10px;cursor:help}
 
 /* ---------- Result ---------- */
 .res{text-align:center;padding:36px 26px}

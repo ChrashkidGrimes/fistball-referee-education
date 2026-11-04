@@ -45,7 +45,7 @@ function runExam(a, ratio){
     const qt=d.querySelector('.qtxt'); if(!qt) break;
     if(total===null) total=parseInt(a.T().match(/von (\d+)/)[1],10);
     const opts=[...d.querySelectorAll('.opt span:last-child')].map(s=>s.textContent);
-    const q=w.IFA_QUESTIONS.find(x=>x.q.de===qt.textContent);
+    const q=w.IFA_QUESTIONS.concat(w.IFA_CLIPS).find(x=>x.q.de===qt.textContent&&x.a.de.every(t=>opts.includes(t)));
     const right=opts.indexOf(q.a.de[q.c]);
     const want=correct<Math.round(total*ratio);
     if(want) correct++;
@@ -159,7 +159,7 @@ console.log('\n== Versuche und Wartezeit ==');
   ok(ex.cert&&ex.cert.attempt===2&&ex.cert.name==='Erika'&&ex.cert.lvl==='R','bestandener Versuch gespeichert');
   ok(ex.cert.q.length===40&&ex.cert.q.every(x=>typeof x[0]==='string'&&x[1]>=0&&x[1]<4),'40 Fragen mit Antwortindex');
   ok(/^\d{4}-\d\d-\d\d$/.test(ex.cert.date),'Datum im ISO-Format');
-  ok(a.w.IFA_CERT.regrade(ex.cert,a.w.IFA_QUESTIONS).pct===ex.cert.pct,'gespeicherte Antworten ergeben nachgerechnet dasselbe Ergebnis');
+  ok(a.w.IFA_CERT.regrade(ex.cert,a.w.IFA_QUESTIONS.concat(a.w.IFA_CLIPS)).pct===ex.cert.pct,'gespeicherte Antworten ergeben nachgerechnet dasselbe Ergebnis');
   const best=ex.cert.pct;
   a.click('[data-act="again"]'); runExam(a,0.75);
   ex=a.store().progress.R.exam;

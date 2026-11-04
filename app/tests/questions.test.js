@@ -181,7 +181,8 @@ console.log('\n== Einstellungen ohne Entwuerfe ==');
   w.confirm=()=>true; w.scrollTo=()=>{}; w.print=()=>{};
   mem['ifa-referee-education-v1']=JSON.stringify({lang:'de',nat:true,draft:true,progress:{}});
   ['i18n','data-content','data-questions','data-clips'].forEach(f=>w.eval(fs.readFileSync(DIR+'/assets/js/'+f+'.js','utf8')));
-  w.eval("window.IFA_QUESTIONS=window.IFA_QUESTIONS.filter(function(q){return q.origin!=='draft';});");
+  w.eval("window.IFA_QUESTIONS=window.IFA_QUESTIONS.filter(function(q){return q.origin!=='draft';});"
+         +"window.IFA_CLIPS=window.IFA_CLIPS.filter(function(q){return q.origin!=='draft';});");
   w.eval(fs.readFileSync(DIR+'/assets/js/app.js','utf8'));
   const d=w.document;
   const click=s=>d.querySelector(s).dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -250,7 +251,7 @@ console.log('\n== Bildfragen ==');
 console.log('\n== Videofragen ==');
 {
   const w=app();
-  const vorlagen=w.IFA_CLIPS||[];
+  const vorlagen=(w.IFA_CLIPS||[]).filter(c=>!c.clip.src); /* YouTube-Vorlagen; lokale Clips: eigener Abschnitt */
   ok(vorlagen.length>0,'Vorlagen in data-clips.js vorhanden: '+vorlagen.length);
   ok(vorlagen.every(c=>c.clip&&'yt' in c.clip&&'start' in c.clip&&'end' in c.clip),
      'jede Vorlage hat yt, start und end');
@@ -291,6 +292,62 @@ console.log('\n== Videofragen ==');
     if(fin) break;
   }
   ok(clipGesehen,'ausgefüllte Videofrage zeigt den Ausschnitt mit Start- und Endzeit');
+}
+
+console.log('\n== Videofragen aus eigenen Aufnahmen ==');
+{
+  const an=app({draft:true}), aus=app({draft:false});
+  const lokal=an.IFA_CLIPS.filter(q=>q.clip&&q.clip.src);
+  ok(lokal.length===9,'9 lokale Videofragen: '+lokal.length);
+  ok(lokal.map(q=>q.id).join()===[1,2,3,4,5,6,7,8,9].map(n=>'CLIP-V0'+n).join(),'IDs CLIP-V01..V09');
+  lokal.forEach(q=>{
+    ok(q.origin==='draft'&&q.scope==='ifa','Entwurf: '+q.id);
+    ok(q.ch===6||q.ch===7,'Kapitel 6/7: '+q.id);
+    ok(q.q&&q.q.de&&q.q.en&&Array.isArray(q.a.de)&&Array.isArray(q.a.en)&&q.a.de.length===4&&q.a.en.length===4&&q.a.en.every(Boolean),'zweisprachig: '+q.id);
+    ok(q.c>=0&&q.c<4&&q.ref,'c und ref: '+q.id);
+    ok(q.clip.slow===4,'slow 4: '+q.id);
+    ok(fs.existsSync(DIR+'/assets/'+q.clip.src+'.mp4')&&fs.existsSync(DIR+'/assets/'+q.clip.src+'.jpg'),'mp4 und jpg vorhanden: '+q.clip.src);
+  });
+
+  /* Kapitelquiz durchlaufen; je Frage Text und Videomarkup festhalten */
+  function walk(w,ch,onQ){
+    const d=w.document, c=s=>d.querySelector(s).dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+    c('[data-go="level:N"]'); c('[data-go="chapter:N:'+ch+'"]'); c('[data-go="quiz:N:'+ch+'"]');
+    const texts=[];
+    for(;;){
+      const qt=d.querySelector('.qtxt'); if(!qt) break;
+      texts.push(qt.textContent); onQ&&onQ(d,qt.textContent);
+      c('[data-opt="0"]');
+      const ck=d.querySelector('[data-act="check"]'); if(ck) ck.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      const nx=d.querySelector('[data-act="next"]')||d.querySelector('[data-act="finish"]');
+      const fin=nx.getAttribute('data-act')==='finish';
+      nx.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      if(fin) break;
+    }
+    return texts;
+  }
+  const v6=lokal.find(q=>q.id==='CLIP-V06').q.de;
+  let gesehen=false, realOk=false, slowOk=false;
+  const mit=walk(an,7,(d,txt)=>{
+    if(txt!==v6) return;
+    const v=d.querySelector('.vid video');
+    gesehen=!!v&&d.querySelector('.vid')&&v.getAttribute('src')==='assets/video/block-114727.mp4'
+      &&v.getAttribute('poster')==='assets/video/block-114727.jpg'
+      &&v.hasAttribute('muted')&&v.hasAttribute('playsinline')&&v.hasAttribute('loop')
+      &&!!d.querySelector('.vid [data-speed="slow"]')&&!!d.querySelector('.vid [data-speed="real"]');
+    d.querySelector('.vid [data-speed="real"]').dispatchEvent(new an.MouseEvent('click',{bubbles:true}));
+    realOk=v.playbackRate===4;
+    d.querySelector('.vid [data-speed="slow"]').dispatchEvent(new an.MouseEvent('click',{bubbles:true}));
+    slowOk=v.playbackRate===1;
+  });
+  ok(mit.includes(v6),'Videofrage mit src im Pool (Entwuerfe an)');
+  ok(gesehen,'Frage zeigt .vid mit video, poster und beiden Tempo-Knoepfen');
+  ok(realOk,'Klick auf "real" setzt playbackRate 4');
+  ok(slowOk,'Klick auf "slow" setzt playbackRate 1');
+  const ohne=walk(aus,7);
+  ok(!ohne.includes(v6),'Videofrage mit src nicht im Pool (Entwuerfe aus)');
+  ok(!mit.some(t=>/Berühren beide Spieler den Ball gleichzeitig, oder ist einer erkennbar/.test(t)),
+     'Vorlage ohne yt und ohne src bleibt ausgeschlossen');
 }
 
 console.log('\n'+pass+' bestanden, '+fail+' fehlgeschlagen');

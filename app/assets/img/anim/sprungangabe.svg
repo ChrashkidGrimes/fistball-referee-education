@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img">
+<style>
+  /* Zyklus 6,4 s: Schritt 1 0–2,4 s; Schritt 2 2,4–4,8 s; Rest Pause */
+  .s{opacity:0;animation:an 6.4s infinite}
+  .s[data-step="2"]{animation-delay:2.4s}
+  @keyframes an{0%{opacity:0}2%{opacity:1}35.5%{opacity:1}37.5%{opacity:0}100%{opacity:0}}
+  .court{fill:#e6f4ec}
+  .band{fill:#1c7c46}
+  .pl{fill:#5c6070}
+  .leg{fill:#8b8f9c}
+  .tag text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
+  .tag circle{fill:#25276A}
+  .frame{fill:none;stroke:#c9ccd6;stroke-width:2}
+  .ring{fill:none;stroke:#9a6b00;stroke-width:4}
+  .hl{fill:none;stroke:#9a6b00;stroke-width:5}
+  .num circle{fill:#9a6b00}.num text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
+  .ok{fill:#fff;stroke:#1c7c46;stroke-width:5}
+  .okm{fill:none;stroke:#1c7c46;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+  .bad{fill:#fff;stroke:#b3261e;stroke-width:5}
+  .badm{fill:#b3261e;font:bold 50px Arial,sans-serif;text-anchor:middle}
+  @media (prefers-reduced-motion: reduce){
+    .s{animation:none;opacity:1}
+  }
+</style>
+<defs>
+  <clipPath id="w"><rect width="380" height="260" rx="10"/></clipPath>
+</defs>
+<rect width="800" height="300" fill="#fff"/>
+
+<!-- Fenster 1: Blick entlang der Linie -->
+<g transform="translate(13,20)">
+  <g clip-path="url(#w)">
+    <rect width="380" height="40" fill="#eef0f4"/>
+    <rect class="court" y="40" width="380" height="220"/>
+    <polygon class="band" points="164,260 216,260 191,40 189,40"/>
+    <polygon class="leg" points="238,0 262,0 266,117 242,117"/>
+    <path class="pl" d="M236,137 L298,137 Q306,137 302,128 Q296,120 280,118 L264,109 L240,109 Q232,111 232,123 Z"/>
+    <polygon class="leg" points="124,0 148,0 150,93 128,93"/>
+    <path class="pl" d="M118,115 L180,115 Q188,115 184,106 Q178,98 162,96 L147,88 L125,88 Q117,90 117,102 Z"/>
+  </g>
+  <rect class="frame" width="380" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+  <g class="s" data-step="1">
+    <rect class="hl" width="380" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+    <circle class="ring" cx="184" cy="97" r="16"/>
+    <circle class="ok" cx="50" cy="212" r="32"/>
+    <polyline class="okm" points="34,213 46,225 67,200"/>
+  </g>
+</g>
+
+<!-- Fenster 2: schraeger Blick -->
+<g transform="translate(407,20)">
+  <g clip-path="url(#w)">
+    <rect width="380" height="40" fill="#eef0f4"/>
+    <rect class="court" y="40" width="380" height="220"/>
+    <polygon class="band" points="380,157 380,189 150,41 150,40"/>
+    <polygon class="leg" points="328,0 350,0 354,103 334,103"/>
+    <ellipse class="pl" cx="342" cy="107" rx="30" ry="11" transform="rotate(-28 342 107)"/>
+    <polygon class="leg" points="224,0 254,0 264,133 238,139"/>
+    <path class="pl" d="M230,157 C214,153 216,133 236,126 L280,109 C295,103 304,111 298,122 C292,132 278,138 264,146 C251,154 241,159 230,157 Z"/>
+  </g>
+  <rect class="frame" width="380" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+  <g class="s" data-step="2">
+    <rect class="hl" width="380" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+    <circle class="ring" cx="292" cy="119" r="18"/>
+    <circle class="bad" cx="50" cy="212" r="32"/>
+    <text class="badm" x="50" y="230">?</text>
+  </g>
+</g>
+</svg>

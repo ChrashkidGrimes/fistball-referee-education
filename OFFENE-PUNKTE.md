@@ -221,7 +221,9 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       Quelle wären Vollspiele auf dem IFA-Kanal; Rechtsklick auf das Video liefert
       „Video-URL mit aktueller Zeit kopieren“.
 
-- [ ] **Zehn offene Videoplätze füllen.** Kapitel 2, 3, 5, 7 (drei Clips), 9, 10, 11, 13.
+- [ ] **Neun offene Videoplätze füllen.** Kapitel 2, 3, 5, 7 (drei Clips), 10, 11, 13.
+      (Der Platz in Kapitel 9 ist seit dem 4. November 2026 durch eigene Aufnahmen ersetzt,
+      in Kapitel 7 zeigen zwei eigene Videos die Blickfolge – die drei Plätze bleiben offen.)
       Erster Ort zum Nachsehen: die Playlist *Fistball Technique – Training Snacks* auf
       dem IFA-Kanal (13 Videos), die ohne Browser-Erweiterung nicht auslesbar war.
       Eintragen als YouTube-ID im Feld `videos` in `data-content.js`.
@@ -283,6 +285,33 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       „in front of“. Die IFA korrigiert den Regeltext. Die App weicht bewusst ab und
       verwendet in Kapitel 6 und in den Fragen „in front of the service line“;
       `bilingual.test.js` hält das fest.
+
+- [ ] **Eigenbeiträge zu Standort und Blickfolge fachlich freigeben** (4. November 2026).
+      Elf Blöcke mit `origin: "own"` und Kennzeichen „Eigenbeitrag“: Kapitel 9 nach 9.2.4
+      (Grundposition, Standort bei der Angabe nahe der 3-m-Linie, Wechsel auf die Gegenseite
+      beim Rückschlag, Animation Sprungangabe 3 m / 6 m, vier Videos), Kapitel 6
+      (Animation „Blickfolge bei der Angabe“), Kapitel 7 (Videos „Blickfolge beim Rückschlag“
+      und „Blickfolge beim Block“). Angabe und Rückschlag weichen bewusst von den Texten der
+      Foliensätze in Kapitel 6 und 7 ab und nennen beide Positionen als gültige Empfehlungen.
+      Nach der Freigabe das Kennzeichen in `ownMark()` (`app.js`) abschalten, `origin: "own"`
+      bleibt erhalten. Die englische Fassung ist eine Arbeitsübersetzung.
+
+- [ ] **Neun Videofragen CLIP-V01 bis CLIP-V09 freigeben** (4. November 2026).
+      `app/assets/js/data-clips.js`, bisher `origin: "draft"` (nur bei eingeschaltetem
+      Entwurfsschalter sichtbar); nach der Freigabe auf `ifa` setzen. V09 (Decke, dann über
+      die Leine): Regelbezug 1.1.2 prüfen.
+
+- [ ] **Rechte an den eigenen Aufnahmen klären** (4. November 2026). Die Videos stammen vom
+      öffentlichen Turnier am 10. Oktober 2026; Spieler und Schiedsrichter sind erkennbar.
+      Ausschreibung auf einen Hinweis zu Foto und Video prüfen, die Vereine informieren,
+      Löschung auf Wunsch anbieten. Keine erkennbaren Minderjährigen ohne Einwilligung.
+      Die Rohdateien enthalten GPS-Koordinaten – nur über `app/tools/video/clips.py`
+      aufbereiten, das Ton und Metadaten entfernt.
+
+- [ ] **Foliensatztext „Blickfolge beim Block“ (Kapitel 7) ergänzen?** (4. November 2026)
+      Er fragt nur „Betreten die Blockbeteiligten das Gegenfeld?“. Das Betreten allein ist
+      kein Fehler, entscheidend ist die Behinderung des Gegners. Klären, ob der Text
+      ergänzt wird.
 
 ---
 

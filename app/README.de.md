@@ -163,7 +163,42 @@ Aktuell eingebunden:
 | 4 Spielgang | Offizielle Spielregeln – Faustball / Official Rules – Fistball |
 | 6 Angabe | Die Angabe (Heiner Josuttis) |
 
-Offene Videoplätze: Kapitel 2, 3, 5, 7 (3 Clips), 9, 10, 11, 13.
+Offene Videoplätze: Kapitel 2, 3, 5, 7 (3 Clips), 10, 11, 13.
+
+### Eigenbeiträge: Animationen und Videos
+
+Zwei Blocktypen tragen die Eigenbeiträge (`origin: "own"`, Kennzeichen „Eigenbeitrag“, erzeugt von
+`tools/generate/sr_standort.py`; das Kennzeichen setzt `ownMark()` in `app.js`):
+
+```js
+{ t: "anim",  origin: "own", src: "anim/sprungangabe", h: {…}, x: {…} }
+{ t: "video", origin: "own", src: "video/block-114727", slow: 4, h: {…},
+  steps: {…}, at: [0, 2.5, 5] }
+```
+
+- `anim`: SVG unter `assets/img/anim/`, per CSS animiert; die Schritte stehen in der Bildunterschrift.
+- `video`: eigene Aufnahmen unter `assets/video/` (`.mp4` plus Vorschaubild `.jpg`), ohne Ton, in
+  Schleife. Aufgenommen in 4-facher Zeitlupe (120 fps). Standard „Normal“ spielt über
+  `playbackRate` in echter Geschwindigkeit, die Schaltfläche „Zeitlupe“ die Datei wie aufgenommen.
+  Optional zeigen `steps` mit `at` (Sekunden in der Datei) eine Schrittliste, deren aktuelle Zeile
+  während des Abspielens hervorgehoben wird.
+
+Kapitel 9 enthält Notizen zur Grundposition des Schiedsrichters und zum Standort bei der Angabe, eine
+Animation der Sprungangabe aus 3 m und 6 m sowie vier Videos. Kapitel 6 enthält die Animation der
+Blickfolge bei der Angabe, Kapitel 7 zwei Videos zur Blickfolge (Rückschlag, Block).
+
+### Videodateien
+
+Die Rohaufnahmen liegen nicht im Repository (`videos-roh/`, von Git ignoriert). Sie enthalten
+GPS-Koordinaten; Clips werden deshalb ausschließlich so aufbereitet:
+
+```
+python3 tools/video/clips.py              # alle 13 Clips
+python3 tools/video/clips.py block-114727 # einzelne Clips
+```
+
+Das Skript schneidet die Clips, entfernt Ton und alle Metadaten und skaliert auf 720 px. Benötigt
+`ffmpeg` mit libx264.
 
 ### Sprachen
 
@@ -199,6 +234,7 @@ als solche gekennzeichnet:
 | Erläuterungen ohne englische Entsprechung | 2 | `tr: true`, Hinweis im Kapitel |
 | Inhalte aus den Schulungsfoliensätzen | 47 | `origin: "ppt"`, eigener Hinweis im Kapitel |
 | Prüfungsfragen | alle 234 | `tr: true`, Hinweis im Quiz |
+| Eigenbeiträge (Notizen, Animationen, Videos) | 11 Blöcke | `origin: "own"`, Kennzeichen „Eigenbeitrag“, Englisch ist Arbeitsübersetzung |
 
 Für die Fragen ist der deutsche Wortlaut maßgeblich; die App sagt das im englischen Modus dazu.
 
@@ -231,6 +267,10 @@ Solange `yt` leer ist, bleibt die Frage außerhalb des Fragenpools – unfertige
 also nicht. Acht Vorlagen zu Block, Sprungangabe, Ball unter der Leine, Behinderung und
 Schlagausführung sind angelegt und warten auf Video-ID und Sekunden. Im Video liefert ein
 Rechtsklick → „Video-URL mit aktueller Zeit kopieren“ die Startsekunde direkt.
+
+Eigene Aufnahmen stehen statt `yt` als `clip: { src: "video/<name>", slow: 4 }`. Neun solche Fragen
+(CLIP-V01 bis CLIP-V09) sind angelegt; sie tragen `origin: "draft"` und erscheinen nur bei
+eingeschaltetem Entwurfsschalter. Nach der Freigabe `origin` auf `ifa` setzen.
 
 ### Inhalte aus den Schulungsfoliensätzen
 
@@ -290,10 +330,11 @@ npm test
 | `cert.test.js` | Prüfcode (Codierung, Prüfsumme, Prüfung der Codefelder, Nachrechnen), Name vor der Prüfung, Versuchszähler und 2 Stunden Wartezeit, Nachprüfungsbereich zählt als nicht bestanden, abgebrochene Prüfung zählt als Versuch, Zurücksetzen behält Versuchszähler und Sperre, Zertifikat mit QR-Code, Prüfseite (103 Prüfungen) |
 | `exam-thresholds.test.js` | Prüfungen je Lizenzstufe mit definierten Trefferquoten; verifiziert bestanden / Nachprüfung / nicht bestanden, einschließlich der Fälle genau auf der Grenze (16 Prüfungen) |
 | `exam-composition.test.js` | Umfang und Pool-Verteilung der Prüfungen, Gewichtung, Variation zwischen Versuchen, Verhalten bei abgeschalteten Verbandsordnungen (25 Prüfungen) |
+| `own-content.test.js` | Eigenbeiträge: Kennzeichnung, Notizen, Animationen und Videos (Geschwindigkeitsschalter, Schrittliste entlang der Abspielzeit), keine Metadaten und kein Ton in den Videodateien, Videofragen mit lokalen Clips (51 Prüfungen) |
 | `i18n.test.js` | Anzeige der deutsch-englischen Inhalte, Kennzeichnung der Foliensatz-Inhalte, sprachabhängige Diagramme (37 Prüfungen) |
-| `bilingual.test.js` | Vollständigkeit beider Sprachen in Inhalten, Fragen und Oberfläche; sucht deutsche Reste im englischen DOM von Kapiteln, Quiz und Auswertung (25 Prüfungen) |
-| `questions.test.js` | Herkunft und Fundstellen aller Fragen, Abdeckung aller 16 Kapitel, Entwurfsmechanismus, Bild- und Videofragen (73 Prüfungen) |
-| `docs.test.js` | Hält die Kennzahlen in allen vier READMEs mit den Daten in Deckung: Fragenzahl, Poolgrößen, Herkunftstabelle, Stufengrenzen, Liste der Testdateien (81 Prüfungen) |
+| `bilingual.test.js` | Vollständigkeit beider Sprachen in Inhalten, Fragen und Oberfläche; sucht deutsche Reste im englischen DOM von Kapiteln, Quiz und Auswertung (28 Prüfungen) |
+| `questions.test.js` | Herkunft und Fundstellen aller Fragen, Abdeckung aller 16 Kapitel, Entwurfsmechanismus, Bild- und Videofragen (135 Prüfungen) |
+| `docs.test.js` | Hält die Kennzahlen in allen vier READMEs mit den Daten in Deckung: Fragenzahl, Poolgrößen, Herkunftstabelle, Stufengrenzen, Liste der Testdateien (83 Prüfungen) |
 | `manual-abgleich.test.js` | Prüft jede englische Erläuterung gegen die offiziellen Ausgaben und dass kein Regeltext eine Erläuterung verschluckt hat – inhaltlich und über das Längenverhältnis zwischen Deutsch und Englisch. Ohne die PDFs im Ordner entfällt der Volltextteil (16 Prüfungen) |
 
 ### Bilder neu erzeugen
@@ -341,7 +382,8 @@ assets/js/data-content.js      Kapitel, Regeltexte, Auslegungen, Videos – zwei
 assets/js/data-questions.js    234 Prüfungsfragen mit Lösungen                        (generiert)
 assets/js/data-clips.js        Videofragen – Vorlage für Video-ID und Zeitmarken
 assets/js/app.js               Anwendungslogik
-assets/img/                    IFA-Logo, Diagramme, Handzeichen, Fotos aus den Foliensätzen
+assets/img/                    IFA-Logo, Diagramme, Handzeichen, Fotos aus den Foliensätzen, Animationen (anim/)
+assets/video/                  Eigene Videoclips und Vorschaubilder (erzeugt von tools/video/clips.py)
 tests/                         automatisierte Tests
 ```
 

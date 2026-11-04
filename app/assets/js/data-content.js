@@ -1249,6 +1249,28 @@ window.IFA_CONTENT = [
     "origin": "ppt"
    },
    {
+    "t": "anim",
+    "origin": "own",
+    "k": "anim-blick-angabe",
+    "src": "anim/blick-angabe",
+    "h": {
+     "de": "Blickfolge bei der Angabe",
+     "en": "Sequence of the gaze during the service"
+    },
+    "steps": {
+     "de": [
+      "Landung: Wo setzt der Fuß nach der Angabe auf?",
+      "Leine: Berührt der Ball die Leine?",
+      "Feld: Wo landet der Ball, wer berührt ihn zuerst?"
+     ],
+     "en": [
+      "Landing: where does the foot come down after the service?",
+      "Line: does the ball touch the line?",
+      "Court: where does the ball land, who touches it first?"
+     ]
+    }
+   },
+   {
     "t": "note",
     "h": {
      "de": "Wechselschrittangabe",
@@ -1496,6 +1518,35 @@ window.IFA_CONTENT = [
     "origin": "ppt"
    },
    {
+    "t": "video",
+    "origin": "own",
+    "k": "video-blick-rueckschlag",
+    "src": "video/rueckschlag-105402",
+    "slow": 4,
+    "h": {
+     "de": "Blickfolge beim Rückschlag",
+     "en": "Sequence of the gaze during the return"
+    },
+    "x": {
+     "de": "Rot berührt mit der Hand die Leine – Punkt für Schwarz.",
+     "en": "Red touches the line with the hand – point for black."
+    },
+    "steps": {
+     "de": [
+      "Leine: Berühren Ball oder Spieler die Leine?",
+      "Feld: Wo landet der Ball?"
+     ],
+     "en": [
+      "Line: does the ball or a player touch the line?",
+      "Court: where does the ball land?"
+     ]
+    },
+    "at": [
+     1.5,
+     2.8
+    ]
+   },
+   {
     "t": "note",
     "h": {
      "de": "Blickfolge beim Block",
@@ -1506,6 +1557,41 @@ window.IFA_CONTENT = [
      "en": "At the take-off, look at the feet first: do the players involved in the block enter the opposite court?\n\nThen watch until the end of the action whether either of them touches the net with the body.\n\nAt the same time: do both players touch the ball simultaneously? Only then is it a block, shown with the raised fist."
     },
     "origin": "ppt"
+   },
+   {
+    "t": "video",
+    "origin": "own",
+    "k": "video-blick-block",
+    "src": "video/block-114727",
+    "slow": 4,
+    "h": {
+     "de": "Blickfolge beim Block – Ablauf",
+     "en": "Sequence of the gaze during a block – step by step"
+    },
+    "x": {
+     "de": "Kein Block: Der Ball geht an Rot, danach noch einmal an die Hand von Orange und von dort in die Leine – Punkt für Rot.",
+     "en": "Not a block: the ball goes to red, then touches orange’s hand once more and from there goes into the line – point for red."
+    },
+    "steps": {
+     "de": [
+      "Füße: Behindert ein Blockbeteiligter beim Absprung oder bei der Landung den Gegenspieler? Das Betreten des Gegenfeldes allein ist kein Fehler.",
+      "Leine: Berührt ein Spieler die Leine?",
+      "Ball: Berühren beide Spieler den Ball gleichzeitig? Nur dann ist es ein Block – erhobene Faust.",
+      "Leine: weiter beobachten, auch wenn der Ball schon woanders ist – beim Landen können Spieler die Leine noch berühren. Das ist besonders schwer im Blick zu behalten."
+     ],
+     "en": [
+      "Feet: does a player involved in the block hinder the opponent at take-off or landing? Entering the opposite court alone is not a fault.",
+      "Line: does a player touch the line?",
+      "Ball: do both players touch the ball simultaneously? Only then is it a block – raised fist.",
+      "Line: keep watching even when the ball is already elsewhere – players can still touch the line when landing. This is particularly hard to keep in view."
+     ]
+    },
+    "at": [
+     2.3,
+     3.0,
+     3.7,
+     4.5
+    ]
    },
    {
     "t": "note",
@@ -1674,6 +1760,129 @@ window.IFA_CONTENT = [
     }
    },
    {
+    "t": "note",
+    "origin": "own",
+    "k": "sr-grundposition",
+    "h": {
+     "de": "Grundposition des Schiedsrichters",
+     "en": "Base position of the referee"
+    },
+    "x": {
+     "de": "Der Schiedsrichter steht an der Seitenlinie gegenüber den Linienrichtern und hält sich in der Regel in der Schiedsrichterzone auf (siehe Kapitel 1, Erläuterung Schiedsrichterzone). Je nach Spielsituation wechselt er den Standort entlang der Seitenlinie – wohin, beschreiben die folgenden Erläuterungen und die Hinweise in den Kapiteln 6 und 7.",
+     "en": "The referee stands at the sideline opposite the linesmen and as a rule stays within the referee zone (see chapter 1, explanation of referee zone). Depending on the situation the referee moves along the sideline – where to is described in the following explanations and in the notes in chapters 6 and 7."
+    }
+   },
+   {
+    "t": "note",
+    "origin": "own",
+    "k": "sr-angabe",
+    "h": {
+     "de": "Standort bei der Angabe",
+     "en": "Position for the service"
+    },
+    "x": {
+     "de": "Der Schiedsrichter steht nahe der 3-m-Linie. Von dort blickt er entlang der Linie und sieht genau, ob der Standfuß die Linie berührt. Das gilt auch für die Sprungangabe: Die Landung beider Füße ist von hier gut zu erkennen.\n\nGegenbeispiel: Steht der Schiedsrichter bei 6 m und landet das hintere Bein nach einer Sprungangabe knapp auf der Linie, ist das aus dieser Position nicht zu erkennen – er sieht schräg auf Fuß und Linie.\n\nKapitel 6 nennt je nach Angabetyp auch andere Standorte. Das sind Empfehlungen: Probiere beide Standorte aus, um ihre Vor- und Nachteile selbst zu erfahren – beide sind valide.",
+     "en": "The referee stands close to the 3 m line. From there the referee looks along the line and can see exactly whether the standing foot touches it. The same applies to the jump service: the landing of both feet is easy to see from this position.\n\nCounter-example: if the referee stands at 6 m and the server’s rear leg lands just on the line after a jump service, this cannot be seen from there – the referee looks at foot and line at an angle.\n\nChapter 6 also names other positions depending on the type of service. These are recommendations: try out both positions to experience their advantages and drawbacks yourself – both are valid."
+    }
+   },
+   {
+    "t": "anim",
+    "origin": "own",
+    "k": "anim-sprungangabe",
+    "src": "anim/sprungangabe",
+    "h": {
+     "de": "Sprungangabe: Standort an der 3-m-Linie oder bei 6 m",
+     "en": "Jump service: position at the 3 m line or at 6 m"
+    },
+    "steps": {
+     "de": [
+      "Von der 3-m-Linie blickt der Schiedsrichter entlang der Linie – die Berührung ist eindeutig.",
+      "Von 6 m sieht er schräg auf Fuß und Linie – ob der Fuß die Linie berührt, ist nicht zu erkennen."
+     ],
+     "en": [
+      "From the 3 m line the referee looks along the line – the contact is clear.",
+      "From 6 m the referee sees foot and line at an angle – whether the foot touches the line cannot be seen."
+     ]
+    },
+    "x": {
+     "de": "Der Anschläger landet nach der Sprungangabe mit dem hinteren Bein knapp auf der Linie.",
+     "en": "After a jump service the server lands with the rear leg just on the line."
+    }
+   },
+   {
+    "t": "video",
+    "origin": "own",
+    "k": "video-angabe-verdeckt",
+    "src": "video/angabe-verdeckt-114414",
+    "slow": 4,
+    "h": {
+     "de": "Aus der Praxis: Angabe von der 3-m-Linie aus gesehen",
+     "en": "In practice: service seen from the 3 m line"
+    },
+    "x": {
+     "de": "Kein Übertritt – aber ein Fuß verdeckt kurz die Sicht auf die Linie. Auch vom besten Standort aus ist nicht jede Situation eindeutig zu sehen.",
+     "en": "No foot fault – but one foot briefly hides the line. Even from the best position not every situation can be seen clearly."
+    }
+   },
+   {
+    "t": "note",
+    "origin": "own",
+    "k": "sr-rueckschlag",
+    "h": {
+     "de": "Wechsel auf die Gegenseite beim Rückschlag",
+     "en": "Moving to the opposite side for the return"
+    },
+    "x": {
+     "de": "Beim Rückschlag bietet es sich an, schon nach dem Zuspiel auf die Gegenseite zu wechseln. Der Pfosten ist dann nicht im Sichtfeld, und Aktionen über der Leine – Übergreifen und Leinenberührungen – sind besser zu beobachten.\n\nKapitel 7 beschreibt als Normalfall einen Standort auf der Seite, auf der der Angriff läuft. Das sind Empfehlungen: Probiere beide Standorte aus, um ihre Vor- und Nachteile selbst zu erfahren – beide sind valide.",
+     "en": "For the return it is worth moving to the opposite side as soon as the ball has been set. The post is then out of the line of sight, and actions above the line – reaching over and touching the line – are easier to observe.\n\nChapter 7 describes a position on the side where the attack is played as the normal case. These are recommendations: try out both positions to experience their advantages and drawbacks yourself – both are valid."
+    }
+   },
+   {
+    "t": "video",
+    "origin": "own",
+    "k": "video-pfosten",
+    "src": "video/pfosten-115110",
+    "slow": 4,
+    "h": {
+     "de": "Aus der Praxis: der Pfosten im Sichtfeld",
+     "en": "In practice: the post in the line of sight"
+    },
+    "x": {
+     "de": "Wer auf der Seite des Angriffs am Pfosten steht, hat den Pfosten oft genau zwischen sich und dem Geschehen an der Leine.",
+     "en": "Standing at the post on the attacking side, the referee often has the post right between themselves and the action at the line."
+    }
+   },
+   {
+    "t": "video",
+    "origin": "own",
+    "k": "video-sr-pfosten-1",
+    "src": "video/sr-pfosten-105001",
+    "slow": 4,
+    "h": {
+     "de": "Schiedsrichter am Pfosten",
+     "en": "Referee at the post"
+    },
+    "x": {
+     "de": "Der Schiedsrichter (im Vordergrund) beobachtet die Aktion an der Leine vom Pfosten aus.",
+     "en": "The referee (in the foreground) watches the action at the line from the post."
+    }
+   },
+   {
+    "t": "video",
+    "origin": "own",
+    "k": "video-sr-pfosten-2",
+    "src": "video/sr-pfosten-121025",
+    "slow": 4,
+    "h": {
+     "de": "Schiedsrichter am Pfosten",
+     "en": "Referee at the post"
+    },
+    "x": {
+     "de": "Der Schiedsrichter (im Vordergrund) beobachtet die Aktion an der Leine vom Pfosten aus.",
+     "en": "The referee (in the foreground) watches the action at the line from the post."
+    }
+   },
+   {
     "t": "rule",
     "n": "9.2.5",
     "x": {
@@ -1707,12 +1916,7 @@ window.IFA_CONTENT = [
    }
   ],
   "videos": [],
-  "slots": [
-   {
-    "de": "Positionierung des Schiedsrichters am Pfosten",
-    "en": "Referee positioning at the post"
-   }
-  ]
+  "slots": []
  },
  {
   "id": 10,

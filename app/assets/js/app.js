@@ -161,6 +161,12 @@ function fbMark(obj, fromPpt) {
   return ' <span class="badge de" title="' +
     esc(t(fromPpt ? "transPpt" : "transMissing")) + '">de</span>';
 }
+/* Eigenbeiträge (origin "own") tragen bis zur fachlichen Freigabe ein Badge */
+function ownMark(b) {
+  return b.origin === "own"
+    ? ' <span class="badge own" title="' + esc(t("ownTitle")) + '">' + esc(t("ownBadge")) + "</span>"
+    : "";
+}
 /* Ausgeschriebener Stufenname, kommt aus der Sprachdatei */
 function lvlName(lvl) { return t("lvl" + lvl + "Name"); }
 /* Antwortliste in der aktiven Sprache */
@@ -218,10 +224,10 @@ function fmtDateTime(ms) {
 
 /* ---------- Daten -------------------------------------------------------- */
 var CONTENT = window.IFA_CONTENT || [];
-/* Videofragen werden nur aufgenommen, wenn eine Video-ID eingetragen ist –
+/* Videofragen werden nur aufgenommen, wenn eine Video-ID oder ein lokaler Clip (src) eingetragen ist –
    unfertige Vorlagen aus data-clips.js bleiben so folgenlos. */
 var CLIPS = (window.IFA_CLIPS || []).filter(function (q) {
-  return q.clip && q.clip.yt;
+  return q.clip && (q.clip.yt || q.clip.src);
 });
 var QUESTIONS = (window.IFA_QUESTIONS || []).concat(CLIPS);
 
@@ -477,7 +483,7 @@ function viewLevel(lvl) {
 function blockHtml(b) {
   var x = esc(localized(b.x));
   var h = localized(b.h);
-  var mark = fbMark(b.x, b.origin === "ppt");
+  var mark = fbMark(b.x, b.origin === "ppt") + ownMark(b);
 
   if (b.t === "rule") {
     return '<div class="blk rule">' +
@@ -514,6 +520,25 @@ function blockHtml(b) {
       "<figcaption>" + (h ? "<b>" + esc(h) + "</b> " : "") + x + mark + fbMark(b.src, b.origin === "ppt") +
       "</figcaption></figure>";
   }
+  if (b.t === "anim" || b.t === "video") {
+    /* anim: SVG mit eingebetteter CSS-Animation; video: eigener Clip (4-fach
+       Zeitlupe, Normal = playbackRate data-slow). Ohne Text im Bild, die
+       Schritte stehen zweisprachig in der Bildunterschrift; bei Videos
+       folgt die Liste der Abspielzeit (data-t je Schritt). */
+    var isVid = b.t === "video";
+    var steps = (localized(b.steps) || []).map(function (s, i) {
+      return "<li" + (isVid && b.at && b.at[i] != null ? ' data-t="' + b.at[i] + '"' : "") + ">" + esc(s) + "</li>";
+    }).join("");
+    var media;
+    if (isVid) {
+      media = videoHtml(b.src, b.slow);
+    } else {
+      media = '<img src="assets/img/' + esc(b.src) + '.svg" alt="' + esc(h) + '" loading="lazy">';
+    }
+    return '<figure class="blk figure ' + (isVid ? "vid" : "anim") + '">' + media +
+      "<figcaption><b>" + esc(h) + "</b>" + mark + (b.x ? " " + x : "") +
+      (steps ? '<ol class="anim-steps">' + steps + "</ol>" : "") + "</figcaption></figure>";
+  }
   if (b.t === "table") {
     var head = "<tr>" + localized(b.tbl.head).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
     var rows = localized(b.tbl.rows).map(function (r) {
@@ -522,6 +547,17 @@ function blockHtml(b) {
     return '<div class="blk tblwrap"><table class="data"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>";
   }
   return "";
+}
+
+/* Eigener Clip (4-fach Zeitlupe): Video mit Poster und Tempo-Knöpfen. Die
+   Hülle mit Klasse "vid" setzt der Aufrufer; der Klick-Handler auf
+   [data-speed] sucht sie über closest(".vid"). */
+function videoHtml(src, slow) {
+  var vsrc = "assets/" + esc(src);
+  return '<video src="' + vsrc + '.mp4" poster="' + vsrc + '.jpg" muted playsinline loop controls ' +
+    'preload="metadata" data-slow="' + (slow || 4) + '" data-rate="' + (slow || 4) + '"></video>' +
+    '<div class="vid-speed"><button type="button" data-speed="real" class="on">' + esc(t("videoReal")) +
+    '</button><button type="button" data-speed="slow">' + esc(t("videoSlow")) + "</button></div>";
 }
 
 function viewChapter(lvl, chId) {
@@ -623,6 +659,10 @@ function startExam(lvl, name) {
    Der Ausschnitt startet bei start und stoppt bei end; über die
    Bedienelemente lässt er sich beliebig oft wiederholen. */
 function clipHtml(clip) {
+  if (clip && clip.src) {
+    return '<div class="qclip vid">' + videoHtml(clip.src, clip.slow) +
+      '<div class="cap">' + esc(t("clipHint")) + "</div></div>";
+  }
   if (!clip || !clip.yt) return "";
   var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(clip.yt) +
     "?start=" + (clip.start || 0) +
@@ -952,6 +992,20 @@ function render() {
 document.addEventListener("click", function (e) {
   var n;
 
+  n = e.target.closest("[data-speed]");
+  if (n) {
+    var fig = n.closest(".vid"), vid = fig && fig.querySelector("video");
+    if (vid) {
+      var rate = n.getAttribute("data-speed") === "real" ? Number(vid.getAttribute("data-slow")) || 4 : 1;
+      vid.setAttribute("data-rate", rate);
+      vid.playbackRate = rate;
+      Array.prototype.forEach.call(fig.querySelectorAll("[data-speed]"), function (btn) {
+        btn.classList.toggle("on", btn === n);
+      });
+    }
+    return;
+  }
+
   n = e.target.closest("[data-lang]");
   if (n) { state.lang = n.getAttribute("data-lang"); save(); render(); return; }
 
@@ -1062,6 +1116,29 @@ function hashCode() {
   try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* egal */ }
   return m[1];
 }
+/* Standard ist echte Geschwindigkeit (data-rate = Zeitlupenfaktor). Browser
+   setzen playbackRate beim Laden auf 1 zurück – deshalb beim Laden und beim
+   Abspielen die gewählte Rate erneut setzen. Medienereignisse steigen nicht
+   auf, werden aber in der Capture-Phase erreicht. */
+["loadedmetadata", "play"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    var vid = e.target, r = vid && vid.getAttribute && Number(vid.getAttribute("data-rate"));
+    if (r && vid.playbackRate !== r) vid.playbackRate = r;
+  }, true);
+});
+
+/* timeupdate steigt nicht auf, wird aber in der Capture-Phase erreicht */
+document.addEventListener("timeupdate", function (e) {
+  var vid = e.target, fig = vid.closest && vid.closest(".vid");
+  if (!fig) return;
+  var cur = null, tm = vid.currentTime;
+  var lis = fig.querySelectorAll(".anim-steps li[data-t]");
+  Array.prototype.forEach.call(lis, function (li) {
+    if (Number(li.getAttribute("data-t")) <= tm) cur = li;
+  });
+  Array.prototype.forEach.call(lis, function (li) { li.classList.toggle("on", li === cur); });
+}, true);
+
 window.addEventListener("hashchange", function () {
   var c = hashCode();
   if (c) go({ name: "verify", code: c });

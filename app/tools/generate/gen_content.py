@@ -39,7 +39,6 @@ SLOTS={
  7:[B('Blocksituation aus Schiedsrichterperspektive','Block situation from the referee’s perspective'),
     B('Zuspiel: 3 Ballkontakte, Doppelberührung','Pass: three ball contacts, double contact'),
     B('Ball unter der Leine / über die Mittellinie','Ball under the net / across the centre line')],
- 9:[B('Positionierung des Schiedsrichters am Pfosten','Referee positioning at the post')],
  10:[B('Gelbe Karte, Zeitstrafe, rote Karte in der Praxis','Yellow card, time penalty and red card in practice')],
  11:[B('Alle Handzeichen in Bewegung','All hand signals in motion')],
  13:[B('Zusammenspiel Schiedsrichter – Linienrichter','Interaction between referee and linesmen')],
@@ -269,6 +268,9 @@ for c in out:
             b['origin']='ppt'
     c['videos']=VIDEOS.get(c['id'],[]); c['slots']=SLOTS.get(c['id'],[])
 
+# Eigenbeiträge (origin 'own') – Standort und Blickfolge des Schiedsrichters
+import sr_standort
+sr_standort.apply(out)
 with io.open(APP+'/assets/js/data-content.js','w',encoding='utf-8') as f:
     f.write('/* Auto-generiert / auto-generated aus:\n'
             '   03d_IFA-Spielregeln-2025.pdf + 33d_IFA-Schulungsmappe-fuer-Schiedsrichter-2025.pdf (de)\n'
