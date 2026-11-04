@@ -98,7 +98,7 @@ brauchbaren Clip.
 Blocktyp `video` statt `anim` für die Blickfolge. Unter dem Video steht die Schrittliste; während
 des Abspielens ist der aktuelle Schritt hervorgehoben (Zeitpunkte je Schritt in Sekunden der
 Datei). Schalter „Zeitlupe“ (Datei wie aufgenommen) und „Normal“ (`playbackRate` = Zeitlupenfaktor
-4). Ohne Ton, `muted playsinline loop`, Vorschaubild.
+4; Standard ist „Normal“). Ohne Ton, `muted playsinline loop`, Vorschaubild.
 
 ```js
 {t:'video', origin:'own', k, src:'video/<name>', slow:4, h, x?, steps?:{de,en}, at?:[sek, …]}
