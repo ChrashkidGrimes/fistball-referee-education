@@ -70,5 +70,24 @@ console.log('\n== Inhalte im Datenbestand ==');
   ok(/woanders/.test(own.find(b=>b.k==='anim-blick-block').steps.de[3]),'Block: Leine auch nach dem Ball weiter beobachten');
 }
 
+console.log('\n== Animationsdateien ==');
+{
+  const w={}; new Function('window',fs.readFileSync(DIR+'/assets/js/data-content.js','utf8'))(w);
+  const anims=w.IFA_CONTENT.flatMap(c=>c.blocks).filter(b=>b.t==='anim');
+  anims.forEach(b=>{
+    const f=DIR+'/assets/img/'+b.src+'.svg';
+    if(!fs.existsSync(f)){ ok(false,b.src+'.svg vorhanden'); return; }
+    const svg=fs.readFileSync(f,'utf8');
+    const stufen=new Set([...svg.matchAll(/data-step="(\d+)"/g)].map(m=>+m[1]));
+    ok(stufen.size===b.steps.de.length&&Math.max(...stufen)===b.steps.de.length,
+       b.src+': '+b.steps.de.length+' Schritte im SVG, ist: '+[...stufen]);
+    ok(!/<script|href="http|xlink:href="http/.test(svg),b.src+': kein Skript, keine externen Verweise');
+    ok(/prefers-reduced-motion/.test(svg),b.src+': Standbild bei reduzierter Bewegung');
+    ok(!/[A-Z]\d?_[XY]/.test(svg),b.src+': keine Platzhalter-Koordinaten');
+    const text=[...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1].trim());
+    ok(text.every(t=>/^[\d?✓]*$/.test(t)),b.src+': im Bild nur Ziffern und Zeichen, keine Woerter');
+  });
+}
+
 console.log('\n'+pass+' bestanden, '+fail+' fehlgeschlagen');
 process.exit(fail?1:0);
