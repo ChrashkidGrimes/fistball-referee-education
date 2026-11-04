@@ -49,15 +49,22 @@ console.log('\n== Darstellung ==');
   ok(v&&v.hasAttribute('muted')&&v.hasAttribute('playsinline')&&v.hasAttribute('loop'),'Video: muted, playsinline, loop');
   ok(v&&v.getAttribute('src')==='assets/video/test.mp4'&&v.getAttribute('poster')==='assets/video/test.jpg','Video: src und poster');
   const bt=[...vf.querySelectorAll('.vid-speed button')].map(b=>b.textContent).join('|');
-  ok(bt==='Slow motion|Real speed','Tastenbeschriftung englisch, ist: '+bt);
+  ok(bt==='Real speed|Slow motion','Tastenbeschriftung englisch, ist: '+bt);
   clk(w,'[data-lang="de"]');
   const vf2=d.querySelector('.figure.vid'); const v2=vf2.querySelector('video');
-  ok([...vf2.querySelectorAll('.vid-speed button')].map(b=>b.textContent).join('|')==='Zeitlupe|Normal','Tastenbeschriftung deutsch');
+  ok([...vf2.querySelectorAll('.vid-speed button')].map(b=>b.textContent).join('|')==='Normal|Zeitlupe','Tastenbeschriftung deutsch');
+  /* Standard ist echte Geschwindigkeit: Normal vorgewaehlt, und beim Laden
+     (Browser setzen playbackRate dann zurueck) wird die Rate erneut gesetzt */
+  ok(vf2.querySelector('[data-speed="real"]').classList.contains('on')&&!vf2.querySelector('[data-speed="slow"]').classList.contains('on'),'Normal ist vorgewaehlt');
+  v2.playbackRate=1; v2.dispatchEvent(new w.Event('loadedmetadata'));
+  ok(v2.playbackRate===4,'nach dem Laden echte Geschwindigkeit, ist: '+v2.playbackRate);
   vf2.querySelector('[data-speed="real"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok(v2.playbackRate===4,'Normal: playbackRate 4, ist: '+v2.playbackRate);
   ok(vf2.querySelector('[data-speed="real"]').classList.contains('on')&&!vf2.querySelector('[data-speed="slow"]').classList.contains('on'),'Normal markiert');
   vf2.querySelector('[data-speed="slow"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok(v2.playbackRate===1,'Zeitlupe: playbackRate 1');
+  v2.dispatchEvent(new w.Event('play'));
+  ok(v2.playbackRate===1,'gewaehlte Zeitlupe bleibt beim erneuten Abspielen');
   Object.defineProperty(v2,'currentTime',{value:1.2,configurable:true});
   v2.dispatchEvent(new w.Event('timeupdate'));
   const vl=[...vf2.querySelectorAll('.anim-steps li')];

@@ -555,9 +555,9 @@ function blockHtml(b) {
 function videoHtml(src, slow) {
   var vsrc = "assets/" + esc(src);
   return '<video src="' + vsrc + '.mp4" poster="' + vsrc + '.jpg" muted playsinline loop controls ' +
-    'preload="metadata" data-slow="' + (slow || 4) + '"></video>' +
-    '<div class="vid-speed"><button type="button" data-speed="slow" class="on">' + esc(t("videoSlow")) +
-    '</button><button type="button" data-speed="real">' + esc(t("videoReal")) + "</button></div>";
+    'preload="metadata" data-slow="' + (slow || 4) + '" data-rate="' + (slow || 4) + '"></video>' +
+    '<div class="vid-speed"><button type="button" data-speed="real" class="on">' + esc(t("videoReal")) +
+    '</button><button type="button" data-speed="slow">' + esc(t("videoSlow")) + "</button></div>";
 }
 
 function viewChapter(lvl, chId) {
@@ -996,7 +996,9 @@ document.addEventListener("click", function (e) {
   if (n) {
     var fig = n.closest(".vid"), vid = fig && fig.querySelector("video");
     if (vid) {
-      vid.playbackRate = n.getAttribute("data-speed") === "real" ? Number(vid.getAttribute("data-slow")) || 4 : 1;
+      var rate = n.getAttribute("data-speed") === "real" ? Number(vid.getAttribute("data-slow")) || 4 : 1;
+      vid.setAttribute("data-rate", rate);
+      vid.playbackRate = rate;
       Array.prototype.forEach.call(fig.querySelectorAll("[data-speed]"), function (btn) {
         btn.classList.toggle("on", btn === n);
       });
@@ -1114,6 +1116,17 @@ function hashCode() {
   try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* egal */ }
   return m[1];
 }
+/* Standard ist echte Geschwindigkeit (data-rate = Zeitlupenfaktor). Browser
+   setzen playbackRate beim Laden auf 1 zurück – deshalb beim Laden und beim
+   Abspielen die gewählte Rate erneut setzen. Medienereignisse steigen nicht
+   auf, werden aber in der Capture-Phase erreicht. */
+["loadedmetadata", "play"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    var vid = e.target, r = vid && vid.getAttribute && Number(vid.getAttribute("data-rate"));
+    if (r && vid.playbackRate !== r) vid.playbackRate = r;
+  }, true);
+});
+
 /* timeupdate steigt nicht auf, wird aber in der Capture-Phase erreicht */
 document.addEventListener("timeupdate", function (e) {
   var vid = e.target, fig = vid.closest && vid.closest(".vid");
