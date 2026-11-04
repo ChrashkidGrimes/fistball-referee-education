@@ -21,7 +21,7 @@ console.log('\n== Lehrinhalte ==');
   const B=C.flatMap(c=>c.blocks);
   ok(C.every(c=>c.title.de&&c.title.en),'alle '+C.length+' Kapiteltitel zweisprachig');
   /* Animationen tragen statt Fliesstext eine Schrittliste */
-  const txt=B.filter(b=>b.t!=='table'&&b.t!=='anim');
+  const txt=B.filter(b=>b.t!=='table'&&b.t!=='anim'&&b.t!=='video');
   ok(txt.every(b=>b.x&&b.x.de&&b.x.en),'alle '+txt.length+' Textbloecke zweisprachig');
   const mitH=B.filter(b=>b.h);
   ok(mitH.every(b=>b.h.de&&b.h.en),'alle '+mitH.length+' Ueberschriften zweisprachig');
@@ -33,6 +33,9 @@ console.log('\n== Lehrinhalte ==');
   const anims=B.filter(b=>b.t==='anim');
   ok(anims.every(b=>b.steps&&b.steps.en&&b.steps.de.length===b.steps.en.length&&(!b.x||b.x.en)),
      'alle '+anims.length+' Animationen zweisprachig mit gleicher Schrittzahl');
+  const vids=B.filter(b=>b.t==='video');
+  ok(vids.every(b=>b.h&&b.h.de&&b.h.en&&(!b.x||(b.x.de&&b.x.en))&&(!b.steps||(b.steps.en&&b.steps.de.length===b.steps.en.length))),
+     'alle '+vids.length+' Videos zweisprachig');
   ok(anims.every(b=>b.steps.en.every(s=>!UMLAUT.test(s))),'keine deutschen Umlaute in den englischen Animationsschritten');
   const reste=txt.filter(b=>UMLAUT.test(b.x.en)&&!ERLAUBT.test(b.x.en));
   ok(reste.length===0,'keine deutschen Umlaute im englischen Lehrtext'+

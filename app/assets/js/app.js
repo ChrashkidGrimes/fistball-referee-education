@@ -520,12 +520,26 @@ function blockHtml(b) {
       "<figcaption>" + (h ? "<b>" + esc(h) + "</b> " : "") + x + mark + fbMark(b.src, b.origin === "ppt") +
       "</figcaption></figure>";
   }
-  if (b.t === "anim") {
-    /* SVG mit eingebetteter CSS-Animation; ohne Text im Bild, die
-       Schritte stehen zweisprachig in der Bildunterschrift */
-    var steps = (localized(b.steps) || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    return '<figure class="blk figure anim"><img src="assets/img/' + esc(b.src) + '.svg" alt="' +
-      esc(h) + '" loading="lazy">' +
+  if (b.t === "anim" || b.t === "video") {
+    /* anim: SVG mit eingebetteter CSS-Animation; video: eigener Clip (4-fach
+       Zeitlupe, Normal = playbackRate data-slow). Ohne Text im Bild, die
+       Schritte stehen zweisprachig in der Bildunterschrift; bei Videos
+       folgt die Liste der Abspielzeit (data-t je Schritt). */
+    var isVid = b.t === "video";
+    var steps = (localized(b.steps) || []).map(function (s, i) {
+      return "<li" + (isVid && b.at && b.at[i] != null ? ' data-t="' + b.at[i] + '"' : "") + ">" + esc(s) + "</li>";
+    }).join("");
+    var media;
+    if (isVid) {
+      var vsrc = "assets/" + esc(b.src);
+      media = '<video src="' + vsrc + '.mp4" poster="' + vsrc + '.jpg" muted playsinline loop controls ' +
+        'preload="metadata" data-slow="' + (b.slow || 4) + '"></video>' +
+        '<div class="vid-speed"><button type="button" data-speed="slow" class="on">' + esc(t("videoSlow")) +
+        '</button><button type="button" data-speed="real">' + esc(t("videoReal")) + "</button></div>";
+    } else {
+      media = '<img src="assets/img/' + esc(b.src) + '.svg" alt="' + esc(h) + '" loading="lazy">';
+    }
+    return '<figure class="blk figure ' + (isVid ? "vid" : "anim") + '">' + media +
       "<figcaption><b>" + esc(h) + "</b>" + mark + (b.x ? " " + x : "") +
       (steps ? '<ol class="anim-steps">' + steps + "</ol>" : "") + "</figcaption></figure>";
   }
@@ -967,6 +981,18 @@ function render() {
 document.addEventListener("click", function (e) {
   var n;
 
+  n = e.target.closest("[data-speed]");
+  if (n) {
+    var fig = n.closest(".vid"), vid = fig && fig.querySelector("video");
+    if (vid) {
+      vid.playbackRate = n.getAttribute("data-speed") === "real" ? Number(vid.getAttribute("data-slow")) || 4 : 1;
+      Array.prototype.forEach.call(fig.querySelectorAll("[data-speed]"), function (btn) {
+        btn.classList.toggle("on", btn === n);
+      });
+    }
+    return;
+  }
+
   n = e.target.closest("[data-lang]");
   if (n) { state.lang = n.getAttribute("data-lang"); save(); render(); return; }
 
@@ -1077,6 +1103,18 @@ function hashCode() {
   try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* egal */ }
   return m[1];
 }
+/* timeupdate steigt nicht auf, wird aber in der Capture-Phase erreicht */
+document.addEventListener("timeupdate", function (e) {
+  var vid = e.target, fig = vid.closest && vid.closest(".vid");
+  if (!fig) return;
+  var cur = null, tm = vid.currentTime;
+  var lis = fig.querySelectorAll(".anim-steps li[data-t]");
+  Array.prototype.forEach.call(lis, function (li) {
+    if (Number(li.getAttribute("data-t")) <= tm) cur = li;
+  });
+  Array.prototype.forEach.call(lis, function (li) { li.classList.toggle("on", li === cur); });
+}, true);
+
 window.addEventListener("hashchange", function () {
   var c = hashCode();
   if (c) go({ name: "verify", code: c });

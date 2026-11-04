@@ -39,7 +39,6 @@ SLOTS={
  7:[B('Blocksituation aus Schiedsrichterperspektive','Block situation from the referee’s perspective'),
     B('Zuspiel: 3 Ballkontakte, Doppelberührung','Pass: three ball contacts, double contact'),
     B('Ball unter der Leine / über die Mittellinie','Ball under the net / across the centre line')],
- 9:[B('Positionierung des Schiedsrichters am Pfosten','Referee positioning at the post')],
  10:[B('Gelbe Karte, Zeitstrafe, rote Karte in der Praxis','Yellow card, time penalty and red card in practice')],
  11:[B('Alle Handzeichen in Bewegung','All hand signals in motion')],
  13:[B('Zusammenspiel Schiedsrichter – Linienrichter','Interaction between referee and linesmen')],
