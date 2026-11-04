@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img">
+<style>
+  /* Zyklus 6,4 s: je Schritt 25 % (1,6 s) */
+  .s{opacity:0;animation:an 6.4s infinite}
+  .s[data-step="2"]{animation-delay:1.6s}
+  .s[data-step="3"]{animation-delay:3.2s}
+  @keyframes an{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}
+  .court{fill:#e6f4ec}
+  .band{fill:#1c7c46}
+  .pl{fill:#5c6070}
+  .leg{fill:#8b8f9c}
+  .post{fill:#8b8f9c}
+  .ball{fill:#fff;stroke:#5c6070;stroke-width:3}
+  .shadow{fill:#1c7c46;opacity:.25}
+  .mark{fill:none;stroke:#1c7c46;stroke-width:4;stroke-linecap:round}
+  .line{fill:#fff;stroke:#1c7c46;stroke-width:3}
+  .tag text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
+  .tag circle{fill:#25276A}
+  .frame{fill:none;stroke:#c9ccd6;stroke-width:2}
+  .ring{fill:none;stroke:#9a6b00;stroke-width:4}
+  .hl{fill:none;stroke:#9a6b00;stroke-width:5}
+  .num circle{fill:#9a6b00}.num text{fill:#fff;font:bold 26px Arial,sans-serif;text-anchor:middle}
+  @media (prefers-reduced-motion: reduce){
+    .s{animation:none;opacity:1}
+  }
+</style>
+<defs>
+  <clipPath id="w"><rect width="250" height="260" rx="10"/></clipPath>
+  <pattern id="str" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect width="40" height="40" fill="#fff"/>
+    <rect width="20" height="40" fill="#b3261e"/>
+  </pattern>
+</defs>
+<rect width="800" height="300" fill="#fff"/>
+
+<!-- Fenster 1: Landung am 3-m-Strich -->
+<g transform="translate(15,20)">
+  <g clip-path="url(#w)">
+    <rect width="250" height="40" fill="#eef0f4"/>
+    <rect class="court" y="40" width="250" height="220"/>
+    <polygon class="band" points="99,260 151,260 126,40 124,40"/>
+    <polygon class="leg" points="173,0 197,0 201,117 177,117"/>
+    <path class="pl" d="M171,137 L233,137 Q241,137 237,128 Q231,120 215,118 L199,109 L175,109 Q167,111 167,123 Z"/>
+    <polygon class="leg" points="59,0 83,0 85,93 63,93"/>
+    <path class="pl" d="M53,115 L115,115 Q123,115 119,106 Q113,98 97,96 L82,88 L60,88 Q52,90 52,102 Z"/>
+  </g>
+  <rect class="frame" width="250" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+  <g class="s" data-step="1">
+    <rect class="hl" width="250" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">1</text></g>
+    <circle class="ring" cx="205" cy="125" r="34"/>
+  </g>
+</g>
+
+<!-- Fenster 2: Ball ueber der Leine -->
+<g transform="translate(280,20)">
+  <g clip-path="url(#w)">
+    <rect width="250" height="150" fill="#eef0f4"/>
+    <rect class="court" y="150" width="250" height="110"/>
+    <rect x="0" y="130" width="250" height="34" fill="url(#str)" stroke="#b3261e" stroke-width="2"/>
+    <rect class="post" x="0" y="0" width="18" height="260"/>
+    <circle class="ball" cx="140" cy="80" r="22"/>
+    <path class="mark" d="M127,72 Q140,64 153,72"/>
+  </g>
+  <rect class="frame" width="250" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+  <g class="s" data-step="2">
+    <rect class="hl" width="250" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">2</text></g>
+    <circle class="ring" cx="140" cy="80" r="36"/>
+  </g>
+</g>
+
+<!-- Fenster 3: Landung im Gegenfeld -->
+<g transform="translate(545,20)">
+  <g clip-path="url(#w)">
+    <rect class="court" width="250" height="260"/>
+    <rect class="line" x="-5" y="60" width="260" height="14"/>
+    <polygon class="leg" points="188,0 212,0 214,150 190,150"/>
+    <path class="pl" d="M186,170 L248,170 Q256,170 252,161 Q246,153 230,151 L214,142 L190,142 Q182,144 182,156 Z"/>
+    <ellipse class="shadow" cx="100" cy="206" rx="34" ry="10"/>
+    <path class="mark" d="M55,200 L40,194 M62,215 L48,224 M145,200 L160,194 M138,215 L152,224"/>
+    <circle class="ball" cx="100" cy="188" r="22"/>
+    <path class="mark" d="M87,180 Q100,172 113,180"/>
+  </g>
+  <rect class="frame" width="250" height="260" rx="10"/>
+  <g class="tag"><circle cx="28" cy="28" r="20"/><text x="28" y="37">3</text></g>
+  <g class="s" data-step="3">
+    <rect class="hl" width="250" height="260" rx="10"/>
+    <g class="num"><circle cx="28" cy="28" r="20"/><text x="28" y="37">3</text></g>
+    <circle class="ring" cx="100" cy="188" r="36"/>
+  </g>
+</g>
+</svg>
