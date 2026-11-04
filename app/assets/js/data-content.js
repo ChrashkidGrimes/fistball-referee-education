@@ -1560,13 +1560,13 @@ window.IFA_CONTENT = [
     },
     "steps": {
      "de": [
-      "Füße: Betreten die Blockbeteiligten beim Absprung das Gegenfeld?",
+      "Füße: Behindert ein Blockbeteiligter beim Absprung oder bei der Landung den Gegenspieler? Das Betreten des Gegenfeldes allein ist kein Fehler.",
       "Leine: Berührt ein Spieler die Leine?",
       "Ball: Berühren beide Spieler den Ball gleichzeitig? Nur dann ist es ein Block – erhobene Faust.",
       "Leine: weiter beobachten, auch wenn der Ball schon woanders ist – beim Landen können Spieler die Leine noch berühren. Das ist besonders schwer im Blick zu behalten."
      ],
      "en": [
-      "Feet: do the players involved in the block enter the opposite court at take-off?",
+      "Feet: does a player involved in the block hinder the opponent at take-off or landing? Entering the opposite court alone is not a fault.",
       "Line: does a player touch the line?",
       "Ball: do both players touch the ball simultaneously? Only then is it a block – raised fist.",
       "Line: keep watching even when the ball is already elsewhere – players can still touch the line when landing. This is particularly hard to keep in view."

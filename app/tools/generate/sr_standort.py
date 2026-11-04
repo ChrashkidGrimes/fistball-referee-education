@@ -94,12 +94,14 @@ ANIM_RUECK = anim('anim-blick-rueckschlag', 'blick-rueckschlag',
 
 ANIM_BLOCK = anim('anim-blick-block', 'blick-block',
   B('Blickfolge beim Block – Ablauf', 'Sequence of the gaze during a block – step by step'),
-  B(['Füße: Betreten die Blockbeteiligten beim Absprung das Gegenfeld?',
+  B(['Füße: Behindert ein Blockbeteiligter beim Absprung oder bei der Landung den Gegenspieler? '
+     'Das Betreten des Gegenfeldes allein ist kein Fehler.',
      'Leine: Berührt ein Spieler die Leine?',
      'Ball: Berühren beide Spieler den Ball gleichzeitig? Nur dann ist es ein Block – erhobene Faust.',
      'Leine: weiter beobachten, auch wenn der Ball schon woanders ist – beim Landen können Spieler '
      'die Leine noch berühren. Das ist besonders schwer im Blick zu behalten.'],
-    ['Feet: do the players involved in the block enter the opposite court at take-off?',
+    ['Feet: does a player involved in the block hinder the opponent at take-off or landing? '
+     'Entering the opposite court alone is not a fault.',
      'Line: does a player touch the line?',
      'Ball: do both players touch the ball simultaneously? Only then is it a block – raised fist.',
      'Line: keep watching even when the ball is already elsewhere – players can still touch the line '
