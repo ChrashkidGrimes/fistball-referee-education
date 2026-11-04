@@ -283,7 +283,9 @@ console.log('\n== Pruefseite ==');
      'veraenderter Code -> ungueltig, keine Details');
 
   const first=a.w.IFA_CERT.decode(code).q[0][0];
-  const k=boot(null,{url:link,before:w=>{w.IFA_QUESTIONS=w.IFA_QUESTIONS.filter(q=>q.id!==first);}});
+  /* Die erste Frage kann auch eine Videofrage aus IFA_CLIPS sein – aus beiden Listen entfernen */
+  const k=boot(null,{url:link,before:w=>{w.IFA_QUESTIONS=w.IFA_QUESTIONS.filter(q=>q.id!==first);
+    if(w.IFA_CLIPS) w.IFA_CLIPS=w.IFA_CLIPS.filter(q=>q.id!==first);}});
   ok(/Fragenkatalog wurde seit der Prüfung geändert/.test(k.T()),'geaenderter Katalog -> Hinweis');
   ok(/nicht mehr im Katalog/.test(k.T()),'fehlende Frage markiert');
 
