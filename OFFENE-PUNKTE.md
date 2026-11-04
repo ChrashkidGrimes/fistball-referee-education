@@ -297,8 +297,9 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       bleibt erhalten. Die englische Fassung ist eine Arbeitsübersetzung.
 
 - [ ] **Neun Videofragen CLIP-V01 bis CLIP-V09 freigeben** (4. November 2026).
-      `app/assets/js/data-clips.js`, bisher `origin: "draft"` (nur bei eingeschaltetem
-      Entwurfsschalter sichtbar); nach der Freigabe auf `ifa` setzen. V09 (Decke, dann über
+      `app/assets/js/data-clips.js`, bisher `origin: "draft"`. Der Entwurfsschalter ist
+      standardmäßig an – die Entwürfe erscheinen also auch in der Abschlussprüfung (bewusst so
+      entschieden). Nach der Freigabe auf `ifa` setzen. V09 (Decke, dann über
       die Leine): Regelbezug 1.1.2 prüfen.
 
 - [ ] **Rechte an den eigenen Aufnahmen klären** (4. November 2026). Die Videos stammen vom
