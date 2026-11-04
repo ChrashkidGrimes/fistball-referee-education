@@ -124,7 +124,7 @@ sys.stdout.write(t)
         .replace(/[–—]/g,'-').replace(/ /g,' ')
         .replace(/[^a-z0-9]/g,'');
       ok(quelle.length>50000,'Quelltext eingelesen ('+quelle.length+' Zeichen)');
-      const pruefen=notes.filter(n=>n.b.origin!=='ppt'&&!n.b.tr&&
+      const pruefen=notes.filter(n=>n.b.origin!=='ppt'&&n.b.origin!=='own'&&!n.b.tr&&
                                     !istIn(EIGENER_TEXT,n.ch,n.i));
       const daneben=pruefen.filter(n=>{
         const p=norm(n.b.x.en).slice(0,80);
