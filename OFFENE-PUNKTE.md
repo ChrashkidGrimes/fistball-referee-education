@@ -294,14 +294,10 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       `origin: "ifa"` in `app/assets/js/data-clips.js`. Damit gibt es keine Entwurfsfragen mehr im
       Pool, der Entwurfsschalter ist ausgeblendet.
 
-- [ ] **CLIP-V09 (Abwehr an die Decke, dann über die Leine): Begründung klären** (5. November 2026).
-      Nach Regel 1.1.2 gehört die Decke bei Annahme und Zuspiel zum Feld, der Ball darf
-      weitergespielt werden. Warum ist es hier Punkt für Schwarz? Möglich: (a) Der Ball berührt
-      die Decke jenseits der Mittellinie; (b) die Abwehr geht direkt über die Leine und gilt damit
-      als Rückschlag, der die Decke berührt hat – Fehler der ausführenden Mannschaft. Danach den
-      Regelbezug anpassen: derzeit „1.1.2, Erläuterung Hallenwand/Hallendecke“; diese Erläuterung
-      regelt aber nur die Absprache vor dem Spiel. Außerdem nennt die Frage nicht, welche
-      Mannschaft abwehrt, und steht in Kapitel 7, obwohl der Regelbezug in Kapitel 1 liegt.
+- [x] ~~**CLIP-V09 (Abwehr an die Decke, dann über die Leine): Begründung klären.**~~ Erledigt am
+      5. November 2026: Der Ball berührt die Decke jenseits der Mittellinie – Fehler, Punkt für
+      Schwarz. Regelbezug jetzt „1.1.2 (Hallendecke jenseits der Mittellinie)“, Frage nennt Rot als
+      abwehrende Mannschaft und steht in Kapitel 1.
 
 - [x] ~~**Rechte an den eigenen Aufnahmen klären.**~~ Erledigt am 5. November 2026: Alle
       beteiligten Teams des Turniers vom 10. Oktober 2026 sind mit der Nutzung einverstanden.

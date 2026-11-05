@@ -224,15 +224,15 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V09", ch: 7, scope: "ifa", origin: "ifa",
+    id: "CLIP-V09", ch: 1, scope: "ifa", origin: "ifa",
     clip: { src: "video/decke-121125", slow: 4 },
-    q: { de: "Nach dem Schlag wird der Ball an die Decke abgewehrt und geht danach über die Leine. Wie entscheidest du?", en: "After the attack the ball is deflected to the ceiling and then goes over the line. How do you rule?" },
+    q: { de: "Rot wehrt den Schlag von Schwarz ab, der Ball fliegt an die Hallendecke und danach über die Leine. Wie entscheidest du?", en: "Red defends the attack by Black; the ball flies to the ceiling and then over the line. How do you rule?" },
     a: {
       de: ["Gutpunkt für Schwarz", "Gutpunkt für Rot", "Wiederholung der letzten Angabe", "Das Spiel läuft weiter"],
       en: ["Point for Black", "Point for Red", "The last service is repeated", "Play continues"]
     },
     c: 0,
-    ref: "Spielregeln 1.1.2, Erläuterung Hallenwand/Hallendecke"
+    ref: "Spielregeln 1.1.2 (Hallendecke jenseits der Mittellinie)"
   }
 
 ];

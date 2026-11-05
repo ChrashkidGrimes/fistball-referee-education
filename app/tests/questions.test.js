@@ -302,7 +302,7 @@ console.log('\n== Videofragen aus eigenen Aufnahmen ==');
   ok(lokal.map(q=>q.id).join()===[1,2,3,4,5,6,7,8,9].map(n=>'CLIP-V0'+n).join(),'IDs CLIP-V01..V09');
   lokal.forEach(q=>{
     ok(q.origin==='ifa'&&q.scope==='ifa','freigegeben (ifa): '+q.id);
-    ok(q.ch===6||q.ch===7,'Kapitel 6/7: '+q.id);
+    ok(q.ch===6||q.ch===7||q.id==='CLIP-V09'&&q.ch===1,'Kapitel 6/7 (V09: Kapitel 1, Hallendecke): '+q.id);
     ok(q.q&&q.q.de&&q.q.en&&Array.isArray(q.a.de)&&Array.isArray(q.a.en)&&q.a.de.length===4&&q.a.en.length===4&&q.a.en.every(Boolean),'zweisprachig: '+q.id);
     ok(q.c>=0&&q.c<4&&q.ref,'c und ref: '+q.id);
     ok(q.clip.slow===4,'slow 4: '+q.id);
