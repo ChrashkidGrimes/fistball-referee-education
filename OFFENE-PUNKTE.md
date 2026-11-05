@@ -302,12 +302,11 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       entschieden). Nach der Freigabe auf `ifa` setzen. V09 (Decke, dann über
       die Leine): Regelbezug 1.1.2 prüfen.
 
-- [ ] **Rechte an den eigenen Aufnahmen klären** (4. November 2026). Die Videos stammen vom
-      öffentlichen Turnier am 10. Oktober 2026; Spieler und Schiedsrichter sind erkennbar.
-      Ausschreibung auf einen Hinweis zu Foto und Video prüfen, die Vereine informieren,
-      Löschung auf Wunsch anbieten. Keine erkennbaren Minderjährigen ohne Einwilligung.
-      Die Rohdateien enthalten GPS-Koordinaten – nur über `app/tools/video/clips.py`
-      aufbereiten, das Ton und Metadaten entfernt.
+- [x] ~~**Rechte an den eigenen Aufnahmen klären.**~~ Erledigt am 5. November 2026: Alle
+      beteiligten Teams des Turniers vom 10. Oktober 2026 sind mit der Nutzung einverstanden.
+      Eine Verpixelung der Gesichter wurde erprobt und ist nicht nötig. Weiterhin gilt: Die
+      Rohdateien enthalten GPS-Koordinaten – nur über `app/tools/video/clips.py` aufbereiten,
+      das Ton und Metadaten entfernt.
 
 - [ ] **Foliensatztext „Blickfolge beim Block“ (Kapitel 7) ergänzen?** (4. November 2026)
       Er fragt nur „Betreten die Blockbeteiligten das Gegenfeld?“. Das Betreten allein ist

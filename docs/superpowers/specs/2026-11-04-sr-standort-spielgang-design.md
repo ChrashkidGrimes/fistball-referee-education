@@ -146,8 +146,8 @@ entfernt Ton und **alle Metadaten (die Rohdateien enthalten GPS-Koordinaten)**, 
 
 ### Rechte
 
-Erkennbare Spieler und Schiedsrichter eines öffentlichen Turniers. Offener Punkt in
-`OFFENE-PUNKTE.md`: Ausschreibung prüfen, Vereine informieren, Löschung auf Wunsch.
+Erkennbare Spieler und Schiedsrichter eines öffentlichen Turniers. Alle beteiligten Teams sind mit
+der Nutzung einverstanden (5. November 2026); eine Verpixelung der Gesichter ist nicht nötig.
 
 ## Nicht Teil dieser Änderung
 
