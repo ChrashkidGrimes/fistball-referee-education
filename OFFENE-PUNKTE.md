@@ -290,11 +290,18 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       5. November 2026: Die elf Blöcke (Kapitel 6, 7 und 9) sind als Beiträge der IFA markiert,
       `origin: "ifa"`, ohne Kennzeichen. Die englische Fassung bleibt eine Arbeitsübersetzung.
 
-- [ ] **Neun Videofragen CLIP-V01 bis CLIP-V09 freigeben** (4. November 2026).
-      `app/assets/js/data-clips.js`, bisher `origin: "draft"`. Der Entwurfsschalter ist
-      standardmäßig an – die Entwürfe erscheinen also auch in der Abschlussprüfung (bewusst so
-      entschieden). Nach der Freigabe auf `ifa` setzen. V09 (Decke, dann über
-      die Leine): Regelbezug 1.1.2 prüfen.
+- [x] ~~**Neun Videofragen CLIP-V01 bis CLIP-V09 freigeben.**~~ Erledigt am 5. November 2026:
+      `origin: "ifa"` in `app/assets/js/data-clips.js`. Damit gibt es keine Entwurfsfragen mehr im
+      Pool, der Entwurfsschalter ist ausgeblendet.
+
+- [ ] **CLIP-V09 (Abwehr an die Decke, dann über die Leine): Begründung klären** (5. November 2026).
+      Nach Regel 1.1.2 gehört die Decke bei Annahme und Zuspiel zum Feld, der Ball darf
+      weitergespielt werden. Warum ist es hier Punkt für Schwarz? Möglich: (a) Der Ball berührt
+      die Decke jenseits der Mittellinie; (b) die Abwehr geht direkt über die Leine und gilt damit
+      als Rückschlag, der die Decke berührt hat – Fehler der ausführenden Mannschaft. Danach den
+      Regelbezug anpassen: derzeit „1.1.2, Erläuterung Hallenwand/Hallendecke“; diese Erläuterung
+      regelt aber nur die Absprache vor dem Spiel. Außerdem nennt die Frage nicht, welche
+      Mannschaft abwehrt, und steht in Kapitel 7, obwohl der Regelbezug in Kapitel 1 liegt.
 
 - [x] ~~**Rechte an den eigenen Aufnahmen klären.**~~ Erledigt am 5. November 2026: Alle
       beteiligten Teams des Turniers vom 10. Oktober 2026 sind mit der Nutzung einverstanden.

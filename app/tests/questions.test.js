@@ -104,7 +104,7 @@ console.log('\n== Abschaltbarkeit ==');
   let seen=[];
   for(;;){
     const qt=d.querySelector('.qtxt'); if(!qt) break;
-    seen.push(findQ(aus.IFA_QUESTIONS, qt.textContent));
+    seen.push(findQ(aus.IFA_QUESTIONS.concat(aus.IFA_CLIPS||[]), qt.textContent));
     d.querySelector('[data-opt="0"]').dispatchEvent(new aus.MouseEvent('click',{bubbles:true}));
     const nx=d.querySelector('[data-act="next"]')||d.querySelector('[data-act="finish"]');
     const fin=nx.getAttribute('data-act')==='finish';
@@ -301,7 +301,7 @@ console.log('\n== Videofragen aus eigenen Aufnahmen ==');
   ok(lokal.length===9,'9 lokale Videofragen: '+lokal.length);
   ok(lokal.map(q=>q.id).join()===[1,2,3,4,5,6,7,8,9].map(n=>'CLIP-V0'+n).join(),'IDs CLIP-V01..V09');
   lokal.forEach(q=>{
-    ok(q.origin==='draft'&&q.scope==='ifa','Entwurf: '+q.id);
+    ok(q.origin==='ifa'&&q.scope==='ifa','freigegeben (ifa): '+q.id);
     ok(q.ch===6||q.ch===7,'Kapitel 6/7: '+q.id);
     ok(q.q&&q.q.de&&q.q.en&&Array.isArray(q.a.de)&&Array.isArray(q.a.en)&&q.a.de.length===4&&q.a.en.length===4&&q.a.en.every(Boolean),'zweisprachig: '+q.id);
     ok(q.c>=0&&q.c<4&&q.ref,'c und ref: '+q.id);
@@ -340,12 +340,12 @@ console.log('\n== Videofragen aus eigenen Aufnahmen ==');
     d.querySelector('.vid [data-speed="slow"]').dispatchEvent(new an.MouseEvent('click',{bubbles:true}));
     slowOk=v.playbackRate===1;
   });
-  ok(mit.includes(v6),'Videofrage mit src im Pool (Entwuerfe an)');
+  ok(mit.includes(v6),'Videofrage mit src im Pool');
   ok(gesehen,'Frage zeigt .vid mit video, poster und beiden Tempo-Knoepfen');
   ok(realOk,'Klick auf "real" setzt playbackRate 4');
   ok(slowOk,'Klick auf "slow" setzt playbackRate 1');
   const ohne=walk(aus,7);
-  ok(!ohne.includes(v6),'Videofrage mit src nicht im Pool (Entwuerfe aus)');
+  ok(ohne.includes(v6),'freigegebene Videofrage bleibt auch bei abgeschalteten Entwuerfen im Pool');
   ok(!mit.some(t=>/Berühren beide Spieler den Ball gleichzeitig, oder ist einer erkennbar/.test(t)),
      'Vorlage ohne yt und ohne src bleibt ausgeschlossen');
 }

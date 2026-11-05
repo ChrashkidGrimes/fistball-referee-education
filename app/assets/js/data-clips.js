@@ -128,7 +128,7 @@ window.IFA_CLIPS = [
      4-fach Zeitlupe (slow: 4). Bis zur fachlichen Freigabe Entwürfe. */
 
   {
-    id: "CLIP-V01", ch: 6, scope: "ifa", origin: "draft",
+    id: "CLIP-V01", ch: 6, scope: "ifa", origin: "ifa",
     clip: { src: "video/angabe-093401", slow: 4 },
     q: { de: "Wie ist diese Angabe zu werten?", en: "How is this service to be judged?" },
     a: {
@@ -140,7 +140,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V02", ch: 6, scope: "ifa", origin: "draft",
+    id: "CLIP-V02", ch: 6, scope: "ifa", origin: "ifa",
     clip: { src: "video/angabe-093754", slow: 4 },
     q: { de: "Sprungangabe: Wie entscheidest du?", en: "Jump service: how do you rule?" },
     a: {
@@ -152,7 +152,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V03", ch: 6, scope: "ifa", origin: "draft",
+    id: "CLIP-V03", ch: 6, scope: "ifa", origin: "ifa",
     clip: { src: "video/angabe-104526", slow: 4 },
     q: { de: "Sprungangabe: Der Anschläger landet mit beiden Füßen gleichzeitig. Liegt ein Fehler vor?", en: "Jump service: the server lands on both feet at the same time. Is it a fault?" },
     a: {
@@ -164,7 +164,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V04", ch: 6, scope: "ifa", origin: "draft",
+    id: "CLIP-V04", ch: 6, scope: "ifa", origin: "ifa",
     clip: { src: "video/uebertritt-104741", slow: 4 },
     q: { de: "Wie ist diese Angabe zu werten?", en: "How is this service to be judged?" },
     a: {
@@ -176,7 +176,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V05", ch: 6, scope: "ifa", origin: "draft",
+    id: "CLIP-V05", ch: 6, scope: "ifa", origin: "ifa",
     clip: { src: "video/standbein-115959", slow: 4 },
     q: { de: "Das Standbein verlässt bei der Angabe leicht den Boden. Wie entscheidest du?", en: "The pivot foot leaves the ground slightly during the service. How do you rule?" },
     a: {
@@ -188,7 +188,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V06", ch: 7, scope: "ifa", origin: "draft",
+    id: "CLIP-V06", ch: 7, scope: "ifa", origin: "ifa",
     clip: { src: "video/block-114727", slow: 4 },
     q: { de: "Blocksituation an der Leine: Wie ist die Szene zu werten?", en: "Block situation at the line: how is the scene to be judged?" },
     a: {
@@ -200,7 +200,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V07", ch: 7, scope: "ifa", origin: "draft",
+    id: "CLIP-V07", ch: 7, scope: "ifa", origin: "ifa",
     clip: { src: "video/block-114926", slow: 4 },
     q: { de: "Wie ist diese Szene an der Leine zu werten?", en: "How is this scene at the line to be judged?" },
     a: {
@@ -212,7 +212,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V08", ch: 7, scope: "ifa", origin: "draft",
+    id: "CLIP-V08", ch: 7, scope: "ifa", origin: "ifa",
     clip: { src: "video/rueckschlag-105402", slow: 4 },
     q: { de: "Wer erhält den Gutpunkt?", en: "Who is awarded the point?" },
     a: {
@@ -224,7 +224,7 @@ window.IFA_CLIPS = [
   },
 
   {
-    id: "CLIP-V09", ch: 7, scope: "ifa", origin: "draft",
+    id: "CLIP-V09", ch: 7, scope: "ifa", origin: "ifa",
     clip: { src: "video/decke-121125", slow: 4 },
     q: { de: "Nach dem Schlag wird der Ball an die Decke abgewehrt und geht danach über die Leine. Wie entscheidest du?", en: "After the attack the ball is deflected to the ceiling and then goes over the line. How do you rule?" },
     a: {

@@ -269,8 +269,7 @@ Schlagausführung sind angelegt und warten auf Video-ID und Sekunden. Im Video l
 Rechtsklick → „Video-URL mit aktueller Zeit kopieren“ die Startsekunde direkt.
 
 Eigene Aufnahmen stehen statt `yt` als `clip: { src: "video/<name>", slow: 4 }`. Neun solche Fragen
-(CLIP-V01 bis CLIP-V09) sind angelegt; sie tragen `origin: "draft"` und erscheinen nur bei
-eingeschaltetem Entwurfsschalter. Nach der Freigabe `origin` auf `ifa` setzen.
+(CLIP-V01 bis CLIP-V09) sind angelegt und freigegeben; sie tragen `origin: "ifa"`.
 
 ### Inhalte aus den Schulungsfoliensätzen
 

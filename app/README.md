@@ -264,8 +264,7 @@ technique are prepared and await a video ID and seconds. In the video, right-cli
 at current time” gives the start second directly.
 
 Own footage is used with `clip: { src: "video/<name>", slow: 4 }` instead of `yt`. Nine such
-questions (CLIP-V01 to CLIP-V09) exist; they carry `origin: "draft"`, so they appear only while the
-draft toggle is on. After sign-off, set `origin` to `ifa`.
+questions (CLIP-V01 to CLIP-V09) exist; they are signed off and carry `origin: "ifa"`.
 
 ### Content from the training slide decks
 

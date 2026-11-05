@@ -122,8 +122,8 @@ Landung den Gegenspieler? Das Betreten des Gegenfeldes allein ist kein Fehler.â€
 ### Videofragen
 
 Lokale Clips im bestehenden Mechanismus von `data-clips.js` (`clip: {src, slow}` neben
-`clip: {yt, start, end}`), mit Zeitlupe/Normal. Neue Fragen tragen `origin: "draft"` bis zur
-Freigabe; Bewertung durch den Nutzer:
+`clip: {yt, start, end}`), mit Zeitlupe/Normal. Die Fragen trugen `origin: "draft"` bis zur
+Freigabe am 5. November 2026, seither `origin: "ifa"`. Bewertung durch den Nutzer:
 
 | Clip | Bewertung |
 |---|---|
