@@ -211,6 +211,18 @@ window.IFA_CLIPS = [
     },
     c: 0,
     ref: "Spielregeln 1.1.2 (Hallendecke jenseits der Mittellinie)"
+  },
+
+  {
+    id: "CLIP-V10", ch: 7, scope: "ifa", origin: "ifa",
+    clip: { src: "video/blockversuch-104852", slow: 4 },
+    q: { de: "Blockversuch an der Leine: Liegt ein Block vor?", en: "Block attempt at the line: is this a block?" },
+    a: {
+      de: ["Kein Block – der Blockspieler berührt den Ball nicht, es zählt allein der Schlag des Angreifers", "Block – beide Spieler berühren den Ball gleichzeitig", "Kein Block – Fehler des Blockspielers, weil er beim Absprung ins Gegenfeld gerät", "Wiederholung der letzten Angabe, weil der Blockspieler den Angreifer stört"],
+      en: ["No block – the blocker does not touch the ball; only the attacker's hit counts", "Block – both players touch the ball at the same time", "No block – fault by the blocker, because he moves into the opposing court on take-off", "The last service is repeated, because the blocker interferes with the attacker"]
+    },
+    c: 0,
+    ref: "Spielregeln 7.6.1, Erläuterung Block"
   }
 
 ];

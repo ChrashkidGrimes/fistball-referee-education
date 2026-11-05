@@ -30,7 +30,7 @@ secret: the code proves that the certificate has not been altered, not who answe
 | Exam questions | 234, all bilingual, each with a reference into the rule book |
 | Images | 21 hand-signal photos, court and run-off diagrams, six ball-in-or-out decisions (19 of them used as image questions), 2 animations and 13 own video clips |
 | Final exams | Regional 40 questions from 70 %, National 60 from 85 %, each with a retake threshold |
-| Tests | 540 automated checks |
+| Tests | 546 automated checks |
 
 ## Sources
 

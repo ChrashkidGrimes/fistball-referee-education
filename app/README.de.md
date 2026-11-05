@@ -193,7 +193,7 @@ Die Rohaufnahmen liegen nicht im Repository (`videos-roh/`, von Git ignoriert). 
 GPS-Koordinaten; Clips werden deshalb ausschließlich so aufbereitet:
 
 ```
-python3 tools/video/clips.py              # alle 13 Clips
+python3 tools/video/clips.py              # alle 14 Clips
 python3 tools/video/clips.py block-114727 # einzelne Clips
 ```
 
@@ -268,8 +268,8 @@ also nicht. Sechs Vorlagen zu Block, Leinenberührung, kurzer Angabe, Behinderun
 Schlagausführung sind angelegt und warten auf Video-ID und Sekunden. Im Video liefert ein
 Rechtsklick → „Video-URL mit aktueller Zeit kopieren“ die Startsekunde direkt.
 
-Eigene Aufnahmen stehen statt `yt` als `clip: { src: "video/<name>", slow: 4 }`. Neun solche Fragen
-(CLIP-V01 bis CLIP-V09) sind angelegt und freigegeben; sie tragen `origin: "ifa"`.
+Eigene Aufnahmen stehen statt `yt` als `clip: { src: "video/<name>", slow: 4 }`. Zehn solche Fragen
+(CLIP-V01 bis CLIP-V10) sind angelegt und freigegeben; sie tragen `origin: "ifa"`.
 
 ### Inhalte aus den Schulungsfoliensätzen
 

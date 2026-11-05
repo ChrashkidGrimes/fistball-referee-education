@@ -298,8 +298,8 @@ console.log('\n== Videofragen aus eigenen Aufnahmen ==');
 {
   const an=app({draft:true}), aus=app({draft:false});
   const lokal=an.IFA_CLIPS.filter(q=>q.clip&&q.clip.src);
-  ok(lokal.length===9,'9 lokale Videofragen: '+lokal.length);
-  ok(lokal.map(q=>q.id).join()===[1,2,3,4,5,6,7,8,9].map(n=>'CLIP-V0'+n).join(),'IDs CLIP-V01..V09');
+  ok(lokal.length===10,'10 lokale Videofragen: '+lokal.length);
+  ok(lokal.map(q=>q.id).join()===[1,2,3,4,5,6,7,8,9,10].map(n=>'CLIP-V'+String(n).padStart(2,'0')).join(),'IDs CLIP-V01..V10');
   lokal.forEach(q=>{
     ok(q.origin==='ifa'&&q.scope==='ifa','freigegeben (ifa): '+q.id);
     ok(q.ch===6||q.ch===7||q.id==='CLIP-V09'&&q.ch===1,'Kapitel 6/7 (V09: Kapitel 1, Hallendecke): '+q.id);

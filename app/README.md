@@ -189,7 +189,7 @@ The raw footage is not in the repository (`videos-roh/`, ignored by git). It con
 coordinates, so clips are only ever prepared with
 
 ```
-python3 tools/video/clips.py              # all 13 clips
+python3 tools/video/clips.py              # all 14 clips
 python3 tools/video/clips.py block-114727 # single clips
 ```
 
@@ -263,8 +263,8 @@ do no harm. Six templates on blocking, touching the tape, short service, obstruc
 technique are prepared and await a video ID and seconds. In the video, right-click → “Copy video URL
 at current time” gives the start second directly.
 
-Own footage is used with `clip: { src: "video/<name>", slow: 4 }` instead of `yt`. Nine such
-questions (CLIP-V01 to CLIP-V09) exist; they are signed off and carry `origin: "ifa"`.
+Own footage is used with `clip: { src: "video/<name>", slow: 4 }` instead of `yt`. Ten such
+questions (CLIP-V01 to CLIP-V10) exist; they are signed off and carry `origin: "ifa"`.
 
 ### Content from the training slide decks
 
