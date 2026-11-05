@@ -218,7 +218,6 @@ table.data tbody tr:nth-child(even){background:#fafbfe}
 .badge.lock{background:#eceef5;color:var(--muted)}
 .badge.draft{background:#efe7fb;color:#5b3a9e}
 .badge.de{background:#eceef5;color:var(--muted);font-size:10px;letter-spacing:.08em;cursor:help}
-.badge.own{background:var(--warn-bg);color:var(--warn);font-size:10px;cursor:help}
 
 /* ---------- Result ---------- */
 .res{text-align:center;padding:36px 26px}

@@ -25,8 +25,8 @@ console.log('\n== Datenbestand ==');
 const blocks=C.flatMap(c=>c.blocks);
 /* Inhalte aus den Schulungsfoliensaetzen tragen origin:'ppt' – fuer sie gibt es
    keine offizielle englische Fassung, sie werden bewusst deutsch gefuehrt. */
-/* Eigenbeitraege (origin:'own') haben ebenfalls keine offizielle Fassung */
-const offiziell=blocks.filter(b=>b.origin!=='ppt'&&b.origin!=='own'&&b.t!=='table');
+/* Beitraege der IFA (origin:'ifa') zu Standort und Blickfolge haben ebenfalls keine offizielle Fassung */
+const offiziell=blocks.filter(b=>b.origin!=='ppt'&&b.origin!=='ifa'&&b.t!=='table');
 const withEn=offiziell.filter(b=>b.x&&b.x.en);
 const ppt=blocks.filter(b=>b.origin==='ppt');
 ok(C.every(c=>c.title.de&&c.title.en),'alle '+C.length+' Kapiteltitel zweisprachig');

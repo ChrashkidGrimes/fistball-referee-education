@@ -165,14 +165,14 @@ Aktuell eingebunden:
 
 Offene Videoplätze: Kapitel 2, 3, 5, 7 (3 Clips), 10, 11, 13.
 
-### Eigenbeiträge: Animationen und Videos
+### Beiträge der IFA: Animationen und Videos
 
-Zwei Blocktypen tragen die Eigenbeiträge (`origin: "own"`, Kennzeichen „Eigenbeitrag“, erzeugt von
-`tools/generate/sr_standort.py`; das Kennzeichen setzt `ownMark()` in `app.js`):
+Zwei Blocktypen tragen die Beiträge der IFA zu Standort und Blickfolge (`origin: "ifa"`, ohne
+Kennzeichen, erzeugt von `tools/generate/sr_standort.py`):
 
 ```js
-{ t: "anim",  origin: "own", src: "anim/sprungangabe", h: {…}, x: {…} }
-{ t: "video", origin: "own", src: "video/block-114727", slow: 4, h: {…},
+{ t: "anim",  origin: "ifa", src: "anim/sprungangabe", h: {…}, x: {…} }
+{ t: "video", origin: "ifa", src: "video/block-114727", slow: 4, h: {…},
   steps: {…}, at: [0, 2.5, 5] }
 ```
 
@@ -234,7 +234,7 @@ als solche gekennzeichnet:
 | Erläuterungen ohne englische Entsprechung | 2 | `tr: true`, Hinweis im Kapitel |
 | Inhalte aus den Schulungsfoliensätzen | 47 | `origin: "ppt"`, eigener Hinweis im Kapitel |
 | Prüfungsfragen | alle 234 | `tr: true`, Hinweis im Quiz |
-| Eigenbeiträge (Notizen, Animationen, Videos) | 11 Blöcke | `origin: "own"`, Kennzeichen „Eigenbeitrag“, Englisch ist Arbeitsübersetzung |
+| Beiträge der IFA zu Standort und Blickfolge (Notizen, Animationen, Videos) | 11 Blöcke | `origin: "ifa"`, Englisch ist Arbeitsübersetzung |
 
 Für die Fragen ist der deutsche Wortlaut maßgeblich; die App sagt das im englischen Modus dazu.
 
@@ -330,7 +330,7 @@ npm test
 | `cert.test.js` | Prüfcode (Codierung, Prüfsumme, Prüfung der Codefelder, Nachrechnen), Name vor der Prüfung, Versuchszähler und 2 Stunden Wartezeit, Nachprüfungsbereich zählt als nicht bestanden, abgebrochene Prüfung zählt als Versuch, Zurücksetzen behält Versuchszähler und Sperre, Zertifikat mit QR-Code, Prüfseite (103 Prüfungen) |
 | `exam-thresholds.test.js` | Prüfungen je Lizenzstufe mit definierten Trefferquoten; verifiziert bestanden / Nachprüfung / nicht bestanden, einschließlich der Fälle genau auf der Grenze (16 Prüfungen) |
 | `exam-composition.test.js` | Umfang und Pool-Verteilung der Prüfungen, Gewichtung, Variation zwischen Versuchen, Verhalten bei abgeschalteten Verbandsordnungen (25 Prüfungen) |
-| `own-content.test.js` | Eigenbeiträge: Kennzeichnung, Notizen, Animationen und Videos (Geschwindigkeitsschalter, Schrittliste entlang der Abspielzeit), keine Metadaten und kein Ton in den Videodateien, Videofragen mit lokalen Clips (51 Prüfungen) |
+| `own-content.test.js` | Beiträge der IFA zu Standort und Blickfolge: kein Eigenbeitrag-Kennzeichen, Notizen, Animationen und Videos (Geschwindigkeitsschalter, Schrittliste entlang der Abspielzeit), keine Metadaten und kein Ton in den Videodateien, Videofragen mit lokalen Clips (48 Prüfungen) |
 | `i18n.test.js` | Anzeige der deutsch-englischen Inhalte, Kennzeichnung der Foliensatz-Inhalte, sprachabhängige Diagramme (37 Prüfungen) |
 | `bilingual.test.js` | Vollständigkeit beider Sprachen in Inhalten, Fragen und Oberfläche; sucht deutsche Reste im englischen DOM von Kapiteln, Quiz und Auswertung (28 Prüfungen) |
 | `questions.test.js` | Herkunft und Fundstellen aller Fragen, Abdeckung aller 16 Kapitel, Entwurfsmechanismus, Bild- und Videofragen (135 Prüfungen) |

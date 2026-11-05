@@ -161,8 +161,6 @@ window.IFA_I18N = {
     transPpt: "Dieser Abschnitt stammt aus den Schulungsfoliensätzen; die englische Fassung ist eine Arbeitsübersetzung.",
     videoSlow: "Zeitlupe",
     videoReal: "Normal",
-    ownBadge: "Eigenbeitrag",
-    ownTitle: "Eigenbeitrag – fachlich noch nicht freigegeben. Eine Empfehlung aus der Praxis, keine IFA-Vorgabe.",
     transPptChapter: "{n} Abschnitt(e) dieses Kapitels stammen aus den Schulungsfoliensätzen. Eine offizielle englische Ausgabe gibt es dafür nicht – die englische Fassung ist eine Arbeitsübersetzung.",
     questionsGerman: "Die Prüfungsfragen liegen nur auf Deutsch vor.",
     questionsTranslated: "Die englische Fassung der Prüfungsfragen ist eine Arbeitsübersetzung. Maßgeblich ist der deutsche Wortlaut."
@@ -316,8 +314,6 @@ window.IFA_I18N = {
     transPpt: "This passage comes from the training slide decks; the English version is a working translation.",
     videoSlow: "Slow motion",
     videoReal: "Real speed",
-    ownBadge: "Own content",
-    ownTitle: "Own content – not yet approved. A recommendation from practice, not an IFA rule.",
     transPptChapter: "{n} passage(s) in this chapter come from the training slide decks. No official English edition exists for them – the English version is a working translation.",
     questionsGerman: "The exam questions are currently available in German only.",
     questionsTranslated: "The English version of the exam questions is a working translation. The German wording is authoritative."

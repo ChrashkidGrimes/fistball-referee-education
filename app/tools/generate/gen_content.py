@@ -268,7 +268,7 @@ for c in out:
             b['origin']='ppt'
     c['videos']=VIDEOS.get(c['id'],[]); c['slots']=SLOTS.get(c['id'],[])
 
-# Eigenbeiträge (origin 'own') – Standort und Blickfolge des Schiedsrichters
+# Beiträge der IFA (origin 'ifa') – Standort und Blickfolge des Schiedsrichters
 import sr_standort
 sr_standort.apply(out)
 with io.open(APP+'/assets/js/data-content.js','w',encoding='utf-8') as f:

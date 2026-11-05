@@ -286,15 +286,9 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       verwendet in Kapitel 6 und in den Fragen „in front of the service line“;
       `bilingual.test.js` hält das fest.
 
-- [ ] **Eigenbeiträge zu Standort und Blickfolge fachlich freigeben** (4. November 2026).
-      Elf Blöcke mit `origin: "own"` und Kennzeichen „Eigenbeitrag“: Kapitel 9 nach 9.2.4
-      (Grundposition, Standort bei der Angabe nahe der 3-m-Linie, Wechsel auf die Gegenseite
-      beim Rückschlag, Animation Sprungangabe 3 m / 6 m, vier Videos), Kapitel 6
-      (Animation „Blickfolge bei der Angabe“), Kapitel 7 (Videos „Blickfolge beim Rückschlag“
-      und „Blickfolge beim Block“). Angabe und Rückschlag weichen bewusst von den Texten der
-      Foliensätze in Kapitel 6 und 7 ab und nennen beide Positionen als gültige Empfehlungen.
-      Nach der Freigabe das Kennzeichen in `ownMark()` (`app.js`) abschalten, `origin: "own"`
-      bleibt erhalten. Die englische Fassung ist eine Arbeitsübersetzung.
+- [x] ~~**Eigenbeiträge zu Standort und Blickfolge fachlich freigeben.**~~ Erledigt am
+      5. November 2026: Die elf Blöcke (Kapitel 6, 7 und 9) sind als Beiträge der IFA markiert,
+      `origin: "ifa"`, ohne Kennzeichen. Die englische Fassung bleibt eine Arbeitsübersetzung.
 
 - [ ] **Neun Videofragen CLIP-V01 bis CLIP-V09 freigeben** (4. November 2026).
       `app/assets/js/data-clips.js`, bisher `origin: "draft"`. Der Entwurfsschalter ist

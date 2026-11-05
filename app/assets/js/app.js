@@ -161,12 +161,6 @@ function fbMark(obj, fromPpt) {
   return ' <span class="badge de" title="' +
     esc(t(fromPpt ? "transPpt" : "transMissing")) + '">de</span>';
 }
-/* Eigenbeiträge (origin "own") tragen bis zur fachlichen Freigabe ein Badge */
-function ownMark(b) {
-  return b.origin === "own"
-    ? ' <span class="badge own" title="' + esc(t("ownTitle")) + '">' + esc(t("ownBadge")) + "</span>"
-    : "";
-}
 /* Ausgeschriebener Stufenname, kommt aus der Sprachdatei */
 function lvlName(lvl) { return t("lvl" + lvl + "Name"); }
 /* Antwortliste in der aktiven Sprache */
@@ -483,7 +477,7 @@ function viewLevel(lvl) {
 function blockHtml(b) {
   var x = esc(localized(b.x));
   var h = localized(b.h);
-  var mark = fbMark(b.x, b.origin === "ppt") + ownMark(b);
+  var mark = fbMark(b.x, b.origin === "ppt");
 
   if (b.t === "rule") {
     return '<div class="blk rule">' +

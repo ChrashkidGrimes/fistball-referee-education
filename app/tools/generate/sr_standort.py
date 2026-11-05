@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Eigenbeiträge zum Standort und zur Blickfolge des Schiedsrichters.
+"""Beiträge der IFA zum Standort und zur Blickfolge des Schiedsrichters.
 
-   Von uns verfasst, keine IFA- oder Foliensatztexte: origin 'own', in der App
-   mit Badge, bis zur fachlichen Freigabe (OFFENE-PUNKTE.md, Abschnitt C).
+   Keine Regel- oder Foliensatztexte, sondern ergänzende Erläuterungen,
+   Animationen und Videos der IFA: origin 'ifa', ohne Kennzeichen.
    Spec: docs/superpowers/specs/2026-11-04-sr-standort-spielgang-design.md
 
    Aufruf ohne Argumente fügt die Blöcke in assets/js/data-content.js ein.
@@ -19,15 +19,15 @@ VALIDE = B('Das sind Empfehlungen: Probiere beide Standorte aus, um ihre Vor- un
            'and drawbacks yourself – both are valid.')
 
 def note(k, h, x):
-    return {'t': 'note', 'origin': 'own', 'k': k, 'h': h, 'x': x}
+    return {'t': 'note', 'origin': 'ifa', 'k': k, 'h': h, 'x': x}
 
 def anim(k, src, h, steps, x=None):
-    b = {'t': 'anim', 'origin': 'own', 'k': k, 'src': 'anim/' + src, 'h': h, 'steps': steps}
+    b = {'t': 'anim', 'origin': 'ifa', 'k': k, 'src': 'anim/' + src, 'h': h, 'steps': steps}
     if x: b['x'] = x
     return b
 
 def video(k, src, h, x=None, steps=None, at=None, slow=4):
-    b = {'t': 'video', 'origin': 'own', 'k': k, 'src': 'video/' + src, 'slow': slow, 'h': h}
+    b = {'t': 'video', 'origin': 'ifa', 'k': k, 'src': 'video/' + src, 'slow': slow, 'h': h}
     if x: b['x'] = x
     if steps: b['steps'] = steps
     if at: b['at'] = at
@@ -156,10 +156,10 @@ def _passt(b, anker):
     if 'n' in anker:
         return b.get('t') == 'rule' and b.get('n') == anker['n']
     h = b.get('h')
-    return b.get('origin') != 'own' and isinstance(h, dict) and h.get('de') == anker['h']
+    return b.get('k') not in KEYS and isinstance(h, dict) and h.get('de') == anker['h']
 
 def apply(out):
-    """Fügt die Eigenbeiträge in die Kapitelliste out ein (in place)."""
+    """Fügt die IFA-Beiträge in die Kapitelliste out ein (in place)."""
     for c in out:
         c['blocks'] = [b for b in c['blocks'] if b.get('k') not in KEYS | ALTE_KEYS]
     for c in out:

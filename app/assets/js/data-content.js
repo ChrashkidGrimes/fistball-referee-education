@@ -1250,7 +1250,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "anim",
-    "origin": "own",
+    "origin": "ifa",
     "k": "anim-blick-angabe",
     "src": "anim/blick-angabe",
     "h": {
@@ -1519,7 +1519,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-blick-rueckschlag",
     "src": "video/rueckschlag-105402",
     "slow": 4,
@@ -1560,7 +1560,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-blick-block",
     "src": "video/block-114727",
     "slow": 4,
@@ -1761,7 +1761,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "note",
-    "origin": "own",
+    "origin": "ifa",
     "k": "sr-grundposition",
     "h": {
      "de": "Grundposition des Schiedsrichters",
@@ -1774,7 +1774,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "note",
-    "origin": "own",
+    "origin": "ifa",
     "k": "sr-angabe",
     "h": {
      "de": "Standort bei der Angabe",
@@ -1787,7 +1787,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "anim",
-    "origin": "own",
+    "origin": "ifa",
     "k": "anim-sprungangabe",
     "src": "anim/sprungangabe",
     "h": {
@@ -1811,7 +1811,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-angabe-verdeckt",
     "src": "video/angabe-verdeckt-114414",
     "slow": 4,
@@ -1826,7 +1826,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "note",
-    "origin": "own",
+    "origin": "ifa",
     "k": "sr-rueckschlag",
     "h": {
      "de": "Wechsel auf die Gegenseite beim Rückschlag",
@@ -1839,7 +1839,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-pfosten",
     "src": "video/pfosten-115110",
     "slow": 4,
@@ -1854,7 +1854,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-sr-pfosten-1",
     "src": "video/sr-pfosten-105001",
     "slow": 4,
@@ -1869,7 +1869,7 @@ window.IFA_CONTENT = [
    },
    {
     "t": "video",
-    "origin": "own",
+    "origin": "ifa",
     "k": "video-sr-pfosten-2",
     "src": "video/sr-pfosten-121025",
     "slow": 4,

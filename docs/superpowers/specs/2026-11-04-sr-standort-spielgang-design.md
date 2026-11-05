@@ -19,6 +19,9 @@ App ein Badge „Eigenbeitrag – fachlich ungeprüft“ / „Own content – pe
 `OFFENE-PUNKTE.md` (Abschnitt C) steht ein Eintrag zur fachlichen Freigabe. Nach der Freigabe kann das
 Badge entfallen; das Feld `origin: "own"` bleibt als Herkunftsnachweis.
 
+**Änderung vom 5. November 2026:** Die Inhalte sind als Beiträge der IFA markiert: `origin: "ifa"`,
+kein Badge.
+
 Der englische Text ist eine Arbeitsübersetzung wie bei den Foliensatz-Inhalten.
 
 ## Texte in Kapitel 9
