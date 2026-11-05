@@ -214,9 +214,11 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       Angabelinie, Zeichen 9 mit den Händen über dem Kopf.
       Ein Punkt für die Rückmeldung an die IFA.
 
-- [ ] **Zeitmarken für die acht Videofragen eintragen.** `app/assets/js/data-clips.js`
-      enthält fertige Fragen zu Block, Sprungangabe, Ball unter der Leine, Behinderung
-      und Schlagausführung – es fehlen nur Video-ID sowie Start- und Endsekunde.
+- [ ] **Zeitmarken für die sechs Videofragen eintragen.** `app/assets/js/data-clips.js`
+      enthält fertige Fragen zu Block, Leinenberührung, kurzer Angabe, Behinderung, Grenzlinie
+      und Schlagausführung – es fehlen nur Video-ID sowie Start- und Endsekunde. (CLIP-003 und
+      CLIP-005 sind am 5. November 2026 entfallen, V02/V03 und V07 decken sie ab. Die eigenen
+      Aufnahmen enthalten keinen passenden Clip für die übrigen.)
       Solange die ID leer ist, bleibt die Frage außerhalb des Fragenpools.
       Quelle wären Vollspiele auf dem IFA-Kanal; Rechtsklick auf das Video liefert
       „Video-URL mit aktueller Zeit kopieren“.

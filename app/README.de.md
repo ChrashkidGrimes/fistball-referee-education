@@ -264,7 +264,7 @@ clip: { yt: "VideoID", start: 128, end: 137 }
 ```
 
 Solange `yt` leer ist, bleibt die Frage außerhalb des Fragenpools – unfertige Vorlagen stören
-also nicht. Acht Vorlagen zu Block, Sprungangabe, Ball unter der Leine, Behinderung und
+also nicht. Sechs Vorlagen zu Block, Leinenberührung, kurzer Angabe, Behinderung, Grenzlinie und
 Schlagausführung sind angelegt und warten auf Video-ID und Sekunden. Im Video liefert ein
 Rechtsklick → „Video-URL mit aktueller Zeit kopieren“ die Startsekunde direkt.
 

@@ -51,17 +51,6 @@ window.IFA_CLIPS = [
     ref: "Spielregeln 7.6.1, Erläuterung Block"
   },
 
-  {
-    id: "CLIP-003", ch: 6, scope: "ifa", origin: "draft",
-    clip: { yt: "", start: 0, end: 0 },
-    q: "Sprungangabe: Wo erfolgt die erste Bodenberührung des Anschlägers nach dem Schlag?",
-    a: ["Vor der Angabelinie – gültige Angabe",
-        "Hinter der Angabelinie – Fehler wegen Übertritts",
-        "Gleichzeitig vor und hinter der Linie – Fehler",
-        "Außerhalb des Spielfeldes – keine Angabe"],
-    c: 0,
-    ref: "Spielregeln 6.3, Erläuterung Angabe im Laufen, Springen, Stehen oder Gehen"
-  },
 
   {
     id: "CLIP-004", ch: 6, scope: "ifa", origin: "draft",
@@ -75,17 +64,6 @@ window.IFA_CLIPS = [
     ref: "Spielregeln 6.2, Erläuterung Ball muss Abwurfhand verlassen"
   },
 
-  {
-    id: "CLIP-005", ch: 7, scope: "ifa", origin: "draft",
-    clip: { yt: "", start: 0, end: 0 },
-    q: "Der Ball geht unter der Leine hindurch. Wie entscheidest du?",
-    a: ["Der Ball ist mit vollem Überschreiten der Mittellinie ungültig – weitere Berührungen sind unerheblich",
-        "Der Ball darf zurückgespielt werden, solange er noch nicht aufgesprungen ist",
-        "Behinderung – Wiederholung der letzten Angabe",
-        "Kein Fehler, das Spiel läuft weiter"],
-    c: 0,
-    ref: "Spielregeln 7.2.1, Erläuterung direkt unter dem Netz hindurchgespielt"
-  },
 
   {
     id: "CLIP-006", ch: 7, scope: "ifa", origin: "draft",

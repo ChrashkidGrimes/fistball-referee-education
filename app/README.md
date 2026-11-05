@@ -259,7 +259,7 @@ clip: { yt: "VideoID", start: 128, end: 137 }
 ```
 
 As long as `yt` is empty the question stays out of the question pool — unfinished templates therefore
-do no harm. Eight templates on blocking, jump service, ball under the tape, obstruction and hitting
+do no harm. Six templates on blocking, touching the tape, short service, obstruction, boundary line and hitting
 technique are prepared and await a video ID and seconds. In the video, right-click → “Copy video URL
 at current time” gives the start second directly.
 
