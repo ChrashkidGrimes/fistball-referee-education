@@ -67,9 +67,9 @@ console.log('\n== Poolgroessen in den technischen READMEs ==');
          ' (Zeile: '+n.join(', ')+')');
     }
   });
-  ok(txt.includes(String(IST.ohneVerband)),
+  ok(new RegExp('\\b'+IST.ohneVerband+' (Fragen|questions)\\b').test(txt),
      name+': nennt '+IST.ohneVerband+' Fragen ohne Verbandsordnungen');
-  ok(txt.includes(IST.fed+' Fragen')||txt.includes(IST.fed+' questions'),
+  ok(new RegExp('\\b'+IST.fed+' (Fragen|questions)\\b').test(txt),
      name+': nennt '+IST.fed+' Fragen aus den Verbandsordnungen');
 });
 

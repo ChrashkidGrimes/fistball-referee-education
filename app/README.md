@@ -43,7 +43,8 @@ account and without a server.
 | Regional (`R`) | 40 | 70 % | 65 % | 70 % |
 | National (`N`) | 60 | 85 % | 75 % | 85 % |
 
-The **learning path is identical for both levels**: all 16 chapters, the same chapter quizzes. The
+The **learning path is identical for both levels**: the same chapters, the same chapter quizzes. Chapter 15
+(federation regulations) only appears when it is switched on in the settings. The
 levels differ only in the size and pass mark of the final exam, and in the mark at which a chapter
 quiz counts as completed.
 
@@ -60,7 +61,7 @@ chapter — new questions therefore sort themselves in automatically.
 | `spiel` — rally, hit, service | 4, 5, 6 | 32 | 8 | 12 |
 | `ballfuehrung` — return, pass, scoring | 7, 8 | 27 | 7 | 10 |
 | `leitung` — match control | 9–13, 16 | 63 | 7 | 12 |
-| `verband` — federation regulations (can be switched off) | 15 | 27 | 4 | 6 |
+| `verband` — federation regulations (off by default) | 15 | 27 | 4 | 6 |
 | | | **234** | **40** | **60** |
 
 The quotas deliberately do **not** follow the pool sizes. Chapter 1 makes up 19 % of the catalogue but
@@ -71,8 +72,9 @@ Questions are drawn afresh for every attempt, and **order and answer options are
 no feedback during the exam; the result screen with references comes at the end. Chapter quizzes, by
 contrast, give immediate feedback including the rule reference.
 
-If a federation switches the federation regulations off, 204 questions remain. The other pools then
-fill up so that the question count stays the same; the level page says so, because the emphasis shifts.
+The federation regulations are **off by default**; the exams then draw from 202 questions. The other
+pools fill up so that the question count stays the same. The level selection on the home page says so
+and links to the switch in the settings.
 
 ---
 
@@ -110,8 +112,8 @@ var LEVELS = {
 - `quizPass` — mark at which a chapter quiz counts as completed
 
 If a pool falls short — for instance because the federation regulations are switched off — the
-remaining pools fill up in the order noted above, and the app says so on the level page. Were the exam
-still too short, it would simply be shorter. With the current split that does not happen: even without
+remaining pools fill up in the order noted above. If a pool other than the federation regulations is too
+small, the app says so on the level page. Were the exam still too short, it would simply be shorter. With the current split that does not happen: even without
 the federation regulations both levels reach their full question count.
 
 Adding a new level means: an entry in `LEVELS`, its key in `LEVEL_ORDER`, plus the keys `lvl<X>Name`
@@ -303,9 +305,12 @@ same photos as the image series in chapter 1 — there with the decision, in the
 ### Federation regulations
 
 32 questions come from the German playing regulations (SpOF), referee regulations (SRO) and the
-Faustball Deutschland competition rules. They are marked `"scope": "fed"` and can be switched off under
-**Settings → Include federation regulations**. Other member federations switch them off or replace
-chapter 15 with their own regulations.
+Faustball Deutschland competition rules. They are marked `"scope": "fed"`, are off by default and are
+switched on under **Settings → Include federation regulations**. Other member federations leave them off
+or replace chapter 15 with their own regulations.
+
+The choice is stored in the field `fed`. The earlier field `nat` is no longer read: because of the old
+default it was `true` for everyone.
 
 ---
 
@@ -319,13 +324,13 @@ npm test
 
 | File | Scope |
 |------|-------|
-| `app.test.js` | Navigation, chapter content, quiz and exam flow, certificate, switching off the federation regulations, image mapping of the hand signals, migration of progress from the three-level version (49 checks) |
+| `app.test.js` | Navigation, chapter content, quiz and exam flow, certificate, federation regulations only on request including the hint in the level selection, image mapping of the hand signals, migration of progress from the three-level version (59 checks) |
 | `cert.test.js` | Verification code (encoding, checksum, validation of the code fields, recalculation), name before the exam, attempt counter and 2-hour wait, retake band counts as fail, cancelled exam counts as an attempt, reset keeps attempt counter and lock, certificate with QR code, verify page (103 checks) |
 | `exam-thresholds.test.js` | Exams per licence level at defined hit rates; verifies pass / retake / fail, including the cases exactly on the threshold (16 checks) |
 | `exam-composition.test.js` | Size and pool distribution of the exams, weighting, variation between attempts, behaviour with the federation regulations switched off (25 checks) |
 | `own-content.test.js` | IFA contributions on referee position and gaze sequence: no own-content badge, notes, animations and videos (speed switch, step list along playback time), no metadata or audio in the video files, video questions with local clips (48 checks) |
 | `i18n.test.js` | Display of the German and English content, marking of the slide-deck content, language-dependent diagrams (37 checks) |
-| `bilingual.test.js` | Completeness of both languages in content, questions and interface; hunts for German remnants in the English DOM of chapters, quiz and result screen (28 checks) |
+| `bilingual.test.js` | Completeness of both languages in content, questions and interface; hunts for German remnants in the English DOM of chapters, quiz and result screen (29 checks) |
 | `questions.test.js` | Origin and references of all questions, coverage of all 16 chapters, draft mechanism, image and video questions (135 checks) |
 | `docs.test.js` | Keeps the figures in all four READMEs in step with the data: question count, pool sizes, origin table, level thresholds, list of test files (83 checks) |
 | `manual-abgleich.test.js` | Checks every English interpretation against the official editions, and that no rule text has swallowed an interpretation — by content and by the length ratio between German and English. Skips the full-text part when the PDFs are absent (16 checks) |

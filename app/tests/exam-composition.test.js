@@ -16,13 +16,13 @@ const POOLS={
 };
 const poolOf=q=>Object.keys(POOLS).find(p=>POOLS[p].includes(q.ch));
 
-function app(nat){
+function app(fed){
   const mem={};
   const dom=new JSDOM(fs.readFileSync(DIR+'/index.html','utf8'),{runScripts:'outside-only',url:'https://x/'});
   const w=dom.window;
   Object.defineProperty(w,'localStorage',{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});
   w.confirm=()=>true; w.scrollTo=()=>{}; w.print=()=>{};
-  const st={lang:'de',nat:nat,progress:{}};
+  const st={lang:'de',fed:fed,progress:{}};
   ['R','N'].forEach(L=>{ st.progress[L]={read:{},quiz:{},exam:null,name:'Test'};
     for(let i=1;i<=16;i++){st.progress[L].quiz[i]=100;st.progress[L].read[i]=true;} });
   mem['ifa-referee-education-v1']=JSON.stringify(st);

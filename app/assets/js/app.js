@@ -20,7 +20,7 @@ var POOLS = {
   ballfuehrung: [7, 8],                 // Rückschlag, Zuspiel, Wertung
   leitung:      [9, 10, 11, 12, 13, 16],// Spielrichter, Strafen, Handzeichen,
                                         // Verhalten, Linienrichter, Aufgaben rund ums Spiel
-  verband:      [15]                    // Ordnungen des Mitgliedsverbandes, abschaltbar
+  verband:      [15]                    // Ordnungen des Mitgliedsverbandes, standardmäßig aus
 };
 
 /* ---------- Lizenzstufen -------------------------------------------------
@@ -31,7 +31,7 @@ var POOLS = {
    exam.size      Anzahl Fragen in der Abschlussprüfung.
    exam.quota     Wie sich diese Fragen auf die Themenpools verteilen. Die Summe
                   muss exam.size ergeben. Reicht ein Pool nicht aus – etwa weil
-                  ein Verband die Verbandsordnungen abschaltet –, füllen die
+                  die Verbandsordnungen ausgeschaltet sind –, füllen die
                   übrigen Pools in der hier notierten Reihenfolge auf, damit die
                   Fragenzahl erhalten bleibt.
 
@@ -68,7 +68,7 @@ var LEVEL_MIGRATION = { C: "R", B: "N", A: "N" };
 /* ---------- State -------------------------------------------------------- */
 var state = {
   lang: "de",
-  nat: true,                 // Verbandsordnungen einbeziehen
+  nat: false,                // Verbandsordnungen einbeziehen – nur auf Wunsch, gelten nicht international
   draft: true,               // Entwurfsfragen einbeziehen (noch nicht fachlich freigegeben)
   progress: {},              // { R: { read:{ch:true}, quiz:{ch:pct}, exam:{best,pct,c,n,date} } }
   view: null,
@@ -83,7 +83,9 @@ function load() {
     if (raw) {
       var d = JSON.parse(raw);
       if (d.lang) state.lang = d.lang;
-      if (typeof d.nat === "boolean") state.nat = d.nat;
+      /* Gespeichert als "fed". Das frühere Feld "nat" bleibt unbeachtet: es
+         stand bei jedem auf true, auch wenn niemand den Schalter berührt hat. */
+      if (typeof d.fed === "boolean") state.nat = d.fed;
       if (typeof d.draft === "boolean") state.draft = d.draft;
       if (d.progress) {
         state.progress = migrate(d.progress);
@@ -120,7 +122,7 @@ function migrate(p) {
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      lang: state.lang, nat: state.nat, draft: state.draft, progress: state.progress
+      lang: state.lang, fed: state.nat, draft: state.draft, progress: state.progress
     }));
   } catch (e) { /* ignorieren */ }
 }
@@ -279,8 +281,11 @@ function examPlan(lvl) {
     }
     if (!placed) break;
   }
-  /* Pools, die ihre Quote nicht erfüllen konnten – der Rest wurde ergänzt */
-  var lacking = order.filter(function (p) { return avail[p] < cfg.quota[p]; })
+  /* Pools, die ihre Quote nicht erfüllen konnten – der Rest wurde ergänzt.
+     Ausgeschaltete Verbandsordnungen sind der Normalfall und kein Mangel. */
+  var lacking = order.filter(function (p) {
+      return avail[p] < cfg.quota[p] && (p !== "verband" || state.nat);
+    })
     .map(function (p) { return t("pool" + p) + " " + avail[p] + "/" + cfg.quota[p]; });
   return { order: order, take: take, avail: avail, size: total, wanted: cfg.size, lacking: lacking };
 }
@@ -370,6 +375,9 @@ function viewHome() {
     "<h1>" + esc(t("homeTitle")) + "</h1>" +
     '<p class="lead">' + esc(t("homeLead")) + "</p>" +
     "<h2>" + esc(t("chooseLevel")) + "</h2>" +
+    '<div class="hint fedhint"><b>' + esc(t("poolverband")) + ":</b> " +
+      esc(t(state.nat ? "fedHintOn" : "fedHintOff")) +
+      ' <a href="#" data-go="settings">' + esc(t("settings")) + " →</a></div>" +
     '<div class="levels">' + cards + "</div>" +
     '<p style="margin:18px 0 0"><a href="#" data-go="verify">' + esc(t("verifyTitle")) + " →</a></p>" +
     '<div class="hint" style="margin-top:34px"><b>' + esc(t("sources")) + ":</b> " +

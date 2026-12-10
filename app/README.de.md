@@ -43,7 +43,8 @@ ohne Konto und ohne Server.
 | Regional (`R`) | 40 | 70 % | 65 % | 70 % |
 | National (`N`) | 60 | 85 % | 75 % | 85 % |
 
-Der **Lernpfad ist für beide Stufen gleich**: alle 16 Kapitel, dieselben Kapitelquizzes. Die Stufen
+Der **Lernpfad ist für beide Stufen gleich**: dieselben Kapitel, dieselben Kapitelquizzes. Kapitel 15
+(Verbandsordnungen) erscheint nur, wenn es in den Einstellungen eingeschaltet ist. Die Stufen
 unterscheiden sich allein in Umfang und Grenze der Abschlussprüfung und in der Grenze, ab der ein
 Kapitelquiz als erledigt gilt.
 
@@ -60,7 +61,7 @@ trägt, ergibt sich aus ihrem Kapitel – neue Fragen sortieren sich damit von s
 | `spiel` – Spielgang, Schlag, Angabe | 4, 5, 6 | 32 | 8 | 12 |
 | `ballfuehrung` – Rückschlag, Zuspiel, Wertung | 7, 8 | 27 | 7 | 10 |
 | `leitung` – Spielleitung | 9–13, 16 | 63 | 7 | 12 |
-| `verband` – Verbandsordnungen (abschaltbar) | 15 | 27 | 4 | 6 |
+| `verband` – Verbandsordnungen (standardmäßig aus) | 15 | 27 | 4 | 6 |
 | | | **234** | **40** | **60** |
 
 Die Quoten folgen bewusst **nicht** den Poolgrößen. Kapitel 1 stellt 19 % des Katalogs, aber nur 17 %
@@ -71,9 +72,9 @@ Die Fragen werden bei jedem Versuch neu gezogen, **Reihenfolge und Antwortoption
 Während der Prüfung gibt es kein Zwischenfeedback; die Auswertung mit Fundstellen erfolgt am Ende.
 Kapitelquizzes geben dagegen sofortiges Feedback inklusive Regelverweis.
 
-Schaltet ein Verband die Verbandsordnungen ab, bleiben 204 Fragen. Die übrigen Pools füllen dann auf,
-damit die Fragenzahl erhalten bleibt; die Stufenseite weist darauf hin, weil sich der Schwerpunkt
-dadurch verschiebt.
+Die Verbandsordnungen sind **standardmäßig ausgeschaltet**; die Prüfungen ziehen dann aus 202 Fragen.
+Die übrigen Pools füllen auf, damit die Fragenzahl erhalten bleibt. Die Stufenauswahl auf der Startseite
+weist darauf hin und führt zum Schalter in den Einstellungen.
 
 ---
 
@@ -110,8 +111,9 @@ var LEVELS = {
 - `exam.quota` – Verteilung auf die Pools; die Summe muss `size` ergeben
 - `quizPass` – Grenze, ab der ein Kapitelquiz als abgeschlossen gilt
 
-Reicht ein Pool nicht aus – etwa weil die Verbandsordnungen abgeschaltet sind – füllen die übrigen Pools
-in der notierten Reihenfolge auf; die App weist auf der Stufenseite darauf hin. Bliebe die Prüfung dennoch
+Reicht ein Pool nicht aus – etwa weil die Verbandsordnungen ausgeschaltet sind – füllen die übrigen Pools
+in der notierten Reihenfolge auf. Ist ein anderer Pool als die Verbandsordnungen zu klein, weist die App
+auf der Stufenseite darauf hin. Bliebe die Prüfung dennoch
 zu kurz, würde sie entsprechend kürzer. Mit der aktuellen Aufteilung tritt das nicht ein: auch ohne die
 Verbandsordnungen kommen beide Stufen auf ihre volle Fragenzahl.
 
@@ -309,9 +311,12 @@ nutzen dieselben Fotos wie die Bilderserie in Kapitel 1 – dort mit Urteil, im 
 ### Verbandsordnungen
 
 32 Fragen stammen aus der deutschen Spielordnung (SpOF), Schiedsrichterordnung (SRO) und den
-Wettkampfbestimmungen von Faustball Deutschland. Sie sind mit `"scope": "fed"` markiert und über **Einstellungen →
-Verbandsordnungen einbeziehen** abschaltbar. Andere Mitgliedsverbände schalten sie ab oder ersetzen
-Kapitel 15 durch ihre eigenen Ordnungen.
+Wettkampfbestimmungen von Faustball Deutschland. Sie sind mit `"scope": "fed"` markiert, standardmäßig
+ausgeschaltet und werden über **Einstellungen → Verbandsordnungen einbeziehen** eingeschaltet. Andere
+Mitgliedsverbände lassen sie aus oder ersetzen Kapitel 15 durch ihre eigenen Ordnungen.
+
+Gespeichert wird die Wahl im Feld `fed`. Das frühere Feld `nat` wird nicht mehr gelesen: Es stand durch
+den alten Standard bei jedem auf `true`.
 
 ---
 
@@ -325,13 +330,13 @@ npm test
 
 | Datei | Umfang |
 |-------|--------|
-| `app.test.js` | Navigation, Kapitelinhalte, Quiz- und Prüfungsablauf, Zertifikat, Abschaltung der Verbandsordnungen, Bildzuordnung der Handzeichen, Migration des Fortschritts aus der dreistufigen Fassung (49 Prüfungen) |
+| `app.test.js` | Navigation, Kapitelinhalte, Quiz- und Prüfungsablauf, Zertifikat, Verbandsordnungen nur auf Wunsch samt Hinweis in der Stufenauswahl, Bildzuordnung der Handzeichen, Migration des Fortschritts aus der dreistufigen Fassung (59 Prüfungen) |
 | `cert.test.js` | Prüfcode (Codierung, Prüfsumme, Prüfung der Codefelder, Nachrechnen), Name vor der Prüfung, Versuchszähler und 2 Stunden Wartezeit, Nachprüfungsbereich zählt als nicht bestanden, abgebrochene Prüfung zählt als Versuch, Zurücksetzen behält Versuchszähler und Sperre, Zertifikat mit QR-Code, Prüfseite (103 Prüfungen) |
 | `exam-thresholds.test.js` | Prüfungen je Lizenzstufe mit definierten Trefferquoten; verifiziert bestanden / Nachprüfung / nicht bestanden, einschließlich der Fälle genau auf der Grenze (16 Prüfungen) |
 | `exam-composition.test.js` | Umfang und Pool-Verteilung der Prüfungen, Gewichtung, Variation zwischen Versuchen, Verhalten bei abgeschalteten Verbandsordnungen (25 Prüfungen) |
 | `own-content.test.js` | Beiträge der IFA zu Standort und Blickfolge: kein Eigenbeitrag-Kennzeichen, Notizen, Animationen und Videos (Geschwindigkeitsschalter, Schrittliste entlang der Abspielzeit), keine Metadaten und kein Ton in den Videodateien, Videofragen mit lokalen Clips (48 Prüfungen) |
 | `i18n.test.js` | Anzeige der deutsch-englischen Inhalte, Kennzeichnung der Foliensatz-Inhalte, sprachabhängige Diagramme (37 Prüfungen) |
-| `bilingual.test.js` | Vollständigkeit beider Sprachen in Inhalten, Fragen und Oberfläche; sucht deutsche Reste im englischen DOM von Kapiteln, Quiz und Auswertung (28 Prüfungen) |
+| `bilingual.test.js` | Vollständigkeit beider Sprachen in Inhalten, Fragen und Oberfläche; sucht deutsche Reste im englischen DOM von Kapiteln, Quiz und Auswertung (29 Prüfungen) |
 | `questions.test.js` | Herkunft und Fundstellen aller Fragen, Abdeckung aller 16 Kapitel, Entwurfsmechanismus, Bild- und Videofragen (135 Prüfungen) |
 | `docs.test.js` | Hält die Kennzahlen in allen vier READMEs mit den Daten in Deckung: Fragenzahl, Poolgrößen, Herkunftstabelle, Stufengrenzen, Liste der Testdateien (83 Prüfungen) |
 | `manual-abgleich.test.js` | Prüft jede englische Erläuterung gegen die offiziellen Ausgaben und dass kein Regeltext eine Erläuterung verschluckt hat – inhaltlich und über das Längenverhältnis zwischen Deutsch und Englisch. Ohne die PDFs im Ordner entfällt der Volltextteil (16 Prüfungen) |

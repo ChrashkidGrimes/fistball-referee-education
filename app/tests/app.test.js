@@ -30,7 +30,7 @@ ok(d.querySelectorAll('.lvl').length===2,'zwei Lizenzstufen (Regional/National)'
 click('[data-go="level:R"]');
 ok(/Lernpfad/.test(txt()),'Lernpfad C');
 const mods=d.querySelectorAll('.mod').length;
-ok(mods===16,'16 Module sichtbar (mit nationalem Kapitel), ist: '+mods);
+ok(mods===15,'15 Module sichtbar (Verbandsordnungen standardmaessig aus), ist: '+mods);
 ok(/gesperrt/.test(txt()),'Pruefung gesperrt solange Module offen');
 
 console.log('\n== Sprache ==');
@@ -158,12 +158,64 @@ click2('[data-go="cert:R"]');
 ok(/Zertifikat/.test(d2.querySelector('.cert h1').textContent),'Zertifikat rendert');
 ok(/Regionale Lizenz/.test(txt2())&&/100\s%|100%/.test(txt2()),'Zertifikat zeigt Stufe und Ergebnis');
 
-console.log('\n== Nationale Fragen abschaltbar ==');
-click2('[data-go="settings"]');
-const sw=d2.getElementById('swNat'); sw.checked=false; sw.dispatchEvent(new w2.Event('change',{bubbles:true}));
-click2('[data-go="home"]'); click2('[data-go="level:R"]');
-ok(d2.querySelectorAll('.mod').length===15,'nationales Kapitel ausgeblendet, ist: '+d2.querySelectorAll('.mod').length);
-ok(/40 Fragen/.test(txt2()),'Regional bleibt auch ohne Verbandsordnungen bei 40');
+console.log('\n== Verbandsordnungen nur auf Wunsch ==');
+{
+  /* Die Ordnungen eines Mitgliedsverbandes gelten nicht international. Sie sind
+     deshalb aus, bis jemand sie einschaltet – und die Stufenauswahl sagt das. */
+  const hint=()=>d2.querySelector('.fedhint');
+  const hintTxt=()=>hint()?hint().textContent:'';
+  click2('[data-go="home"]');
+  ok(/nicht enthalten/.test(hintTxt()),'Stufenauswahl: Hinweis, dass die Verbandsordnungen nicht enthalten sind');
+  ok(!!hint()&&!!(hint().compareDocumentPosition(d2.querySelector('.levels'))&w2.Node.DOCUMENT_POSITION_FOLLOWING),
+     'der Hinweis steht vor den Lizenzstufen');
+  click2('[data-lang="en"]');
+  ok(/not included/.test(hintTxt()),'Hinweis auch auf Englisch');
+  click2('[data-lang="de"]');
+
+  click2('[data-go="level:R"]');
+  ok(d2.querySelectorAll('.mod').length===15,'Kapitel 15 ausgeblendet, ist: '+d2.querySelectorAll('.mod').length);
+  ok(/40 Fragen/.test(txt2()),'Regional bleibt auch ohne Verbandsordnungen bei 40');
+  ok(!/Nicht jeder Pool/.test(txt2()),'keine Warnung vor einem zu kleinen Pool, solange die Verbandsordnungen bewusst aus sind');
+
+  click2('[data-go="home"]');
+  const link=d2.querySelector('.fedhint [data-go="settings"]');
+  ok(!!link,'der Hinweis fuehrt zu den Einstellungen');
+  click2(link?'.fedhint [data-go="settings"]':'[data-go="settings"]');
+  const sw=d2.getElementById('swNat');
+  ok(!sw.checked,'der Schalter steht standardmaessig auf aus');
+  sw.checked=true; sw.dispatchEvent(new w2.Event('change',{bubbles:true}));
+  click2('[data-go="home"]');
+  ok(/einbezogen/.test(hintTxt())&&!/nicht enthalten/.test(hintTxt()),'eingeschaltet sagt der Hinweis, dass sie einbezogen sind');
+  click2('[data-go="level:R"]');
+  ok(d2.querySelectorAll('.mod').length===16,'eingeschaltet erscheint Kapitel 15, ist: '+d2.querySelectorAll('.mod').length);
+}
+
+console.log('\n== Verbandsordnungen: gespeicherter Stand ==');
+{
+  /* Startet die App mit einem gespeicherten Stand und zaehlt die Module */
+  const module=stand=>{
+    const m={'ifa-referee-education-v1':typeof stand==='string'?stand:JSON.stringify(stand)};
+    const dm=new JSDOM(fs.readFileSync(DIR+'/index.html','utf8'),{runScripts:'outside-only',url:'https://x/'});
+    const x=dm.window;
+    Object.defineProperty(x,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=v,removeItem:k=>delete m[k]}});
+    x.confirm=()=>true; x.scrollTo=()=>{}; x.print=()=>{};
+    ['i18n','data-content','data-questions','data-clips','app'].forEach(f=>x.eval(fs.readFileSync(DIR+'/assets/js/'+f+'.js','utf8')));
+    x.document.querySelector('[data-go="level:R"]').dispatchEvent(new x.MouseEvent('click',{bubbles:true}));
+    const n=x.document.querySelectorAll('.mod').length;
+    return {n, mem:m['ifa-referee-education-v1'], x};
+  };
+  /* Bis Dezember 2026 war der Schalter an und wurde als nat:true mitgespeichert,
+     ohne dass ihn jemand angefasst hatte. Dieser Altwert zaehlt nicht als Wunsch. */
+  ok(module({lang:'de',nat:true,draft:true,progress:{}}).n===15,'Altstand nat:true schaltet die Verbandsordnungen nicht ein');
+
+  const a=module({lang:'de',draft:true,progress:{}});
+  const ax=a.x, clk=s=>ax.document.querySelector(s).dispatchEvent(new ax.MouseEvent('click',{bubbles:true}));
+  clk('[data-go="home"]'); clk('[data-go="settings"]');
+  const sw=ax.document.getElementById('swNat'); sw.checked=true;
+  sw.dispatchEvent(new ax.Event('change',{bubbles:true}));
+  const gespeichert=ax.localStorage.getItem('ifa-referee-education-v1');
+  ok(module(gespeichert).n===16,'eingeschaltet bleibt ueber einen Neustart eingeschaltet');
+}
 
 /* ------------------------------------------------------------------ */
 console.log('\n== Fortschritt aus der dreistufigen Fassung ==');

@@ -18,7 +18,7 @@ function app(opts){
   const w=dom.window;
   Object.defineProperty(w,'localStorage',{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});
   w.confirm=()=>true; w.scrollTo=()=>{}; w.print=()=>{};
-  const st=Object.assign({lang:'de',nat:true,draft:true,progress:{}},opts||{});
+  const st=Object.assign({lang:'de',fed:true,draft:true,progress:{}},opts||{});
   ['R','N'].forEach(L=>{ st.progress[L]={read:{},quiz:{},exam:null,name:'Test'};
     for(let i=1;i<=16;i++){st.progress[L].quiz[i]=100;st.progress[L].read[i]=true;} });
   mem['ifa-referee-education-v1']=JSON.stringify(st);
@@ -125,7 +125,7 @@ console.log('\n== Entwurfsmechanismus ==');
   const w=dom.window;
   Object.defineProperty(w,'localStorage',{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});
   w.confirm=()=>true; w.scrollTo=()=>{}; w.print=()=>{};
-  const st={lang:'de',nat:true,draft:true,progress:{N:{read:{},quiz:{},exam:null,name:'Test'}}};
+  const st={lang:'de',fed:true,draft:true,progress:{N:{read:{},quiz:{},exam:null,name:'Test'}}};
   for(let i=1;i<=16;i++){st.progress.N.quiz[i]=100;st.progress.N.read[i]=true;}
   mem['ifa-referee-education-v1']=JSON.stringify(st);
   ['i18n','data-content','data-questions','data-clips'].forEach(f=>w.eval(fs.readFileSync(DIR+'/assets/js/'+f+'.js','utf8')));
@@ -179,7 +179,7 @@ console.log('\n== Einstellungen ohne Entwuerfe ==');
   const w=dom.window;
   Object.defineProperty(w,'localStorage',{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});
   w.confirm=()=>true; w.scrollTo=()=>{}; w.print=()=>{};
-  mem['ifa-referee-education-v1']=JSON.stringify({lang:'de',nat:true,draft:true,progress:{}});
+  mem['ifa-referee-education-v1']=JSON.stringify({lang:'de',fed:true,draft:true,progress:{}});
   ['i18n','data-content','data-questions','data-clips'].forEach(f=>w.eval(fs.readFileSync(DIR+'/assets/js/'+f+'.js','utf8')));
   w.eval("window.IFA_QUESTIONS=window.IFA_QUESTIONS.filter(function(q){return q.origin!=='draft';});"
          +"window.IFA_CLIPS=window.IFA_CLIPS.filter(function(q){return q.origin!=='draft';});");
@@ -265,7 +265,7 @@ console.log('\n== Videofragen ==');
   const w2=dom.window; const mem={};
   Object.defineProperty(w2,'localStorage',{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});
   w2.confirm=()=>true; w2.scrollTo=()=>{}; w2.print=()=>{};
-  const st={lang:'de',nat:true,draft:true,progress:{N:{read:{},quiz:{},exam:null,name:'Test'}}};
+  const st={lang:'de',fed:true,draft:true,progress:{N:{read:{},quiz:{},exam:null,name:'Test'}}};
   for(let i=1;i<=16;i++){st.progress.N.quiz[i]=100;st.progress.N.read[i]=true;}
   mem['ifa-referee-education-v1']=JSON.stringify(st);
   ['i18n','data-content','data-questions','data-clips'].forEach(f=>w2.eval(fs.readFileSync(DIR+'/assets/js/'+f+'.js','utf8')));

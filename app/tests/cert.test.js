@@ -36,7 +36,7 @@ function ready(lvl, extra){
   const p={read:{},quiz:{},exam:null};
   for(let i=1;i<=16;i++){p.quiz[i]=100;p.read[i]=true;}
   Object.assign(p, extra||{});
-  return {lang:'de',nat:true,progress:{[lvl]:p}};
+  return {lang:'de',fed:true,progress:{[lvl]:p}};
 }
 /* Laufende Pruefung beantworten; ratio = Anteil richtiger Antworten */
 function runExam(a, ratio){
@@ -289,7 +289,7 @@ console.log('\n== Pruefseite ==');
   ok(/Fragenkatalog wurde seit der Prüfung geändert/.test(k.T()),'geaenderter Katalog -> Hinweis');
   ok(/nicht mehr im Katalog/.test(k.T()),'fehlende Frage markiert');
 
-  const e=boot({lang:'en',nat:true,progress:{}},{url:link});
+  const e=boot({lang:'en',fed:true,progress:{}},{url:link});
   ok(/Checksum valid/.test(e.T()),'Pruefseite auf Englisch');
 }
 {

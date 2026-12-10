@@ -84,6 +84,8 @@ console.log('\n== Oberflaeche ==');
 
 console.log('\n== Anzeige im Browser-DOM ==');
 {
+  /* Verbandsordnungen einschalten, sonst fehlt Kapitel 15 in der Pruefung */
+  mem['ifa-referee-education-v1']=JSON.stringify({lang:'de',fed:true,progress:{}});
   w.eval(fs.readFileSync(DIR+'/assets/js/app.js','utf8'));
   const d=w.document;
   const clk=s=>d.querySelector(s).dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -91,7 +93,7 @@ console.log('\n== Anzeige im Browser-DOM ==');
   let deutsch=[];
   for(const ch of C.map(c=>c.id)){
     clk('[data-go="home"]'); clk('[data-go="level:R"]');
-    const sel=d.querySelector('[data-go="chapter:R:'+ch+'"]'); if(!sel) continue;
+    const sel=d.querySelector('[data-go="chapter:R:'+ch+'"]'); if(!sel){ deutsch.push('K'+ch+': nicht erreichbar'); continue; }
     sel.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
     const t=d.getElementById('app').textContent;
     if(UMLAUT.test(t.replace(ERLAUBT,''))){

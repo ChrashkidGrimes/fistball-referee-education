@@ -30,7 +30,7 @@ Geheimnis – der Code belegt, dass das Zertifikat nicht verändert wurde, nicht
 | Prüfungsfragen | 234, alle zweisprachig, mit Fundstelle im Regelwerk |
 | Bilder | 21 Handzeichen-Fotos, Spielfeld- und Auslaufdiagramme, sechs Ausball-Entscheidungen (19 davon als Bildfrage), 2 Animationen und 13 eigene Videoclips |
 | Abschlussprüfungen | Regional 40 Fragen ab 70 %, National 60 ab 85 %, jeweils mit Nachprüfungsgrenze |
-| Tests | 546 automatisierte Prüfungen |
+| Tests | 557 automatisierte Prüfungen |
 
 ## Quellen
 
