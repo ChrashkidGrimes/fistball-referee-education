@@ -1856,7 +1856,7 @@ window.IFA_QUESTIONS = [
 "Die erste beliebige Bodenberührung kann überall erfolgen"
 ],
 "en": [
-"The ball must have been hit before the first ground contact with a foot in front of the service line",
+"The ball must have been hit before the first ground contact with a foot behind the service line (outside the 3 m area)",
 "The first ground contact of any kind occurs before the ball is hit",
 "Hitting the ball and landing with one leg on the service line at the same time",
 "The first ground contact may be anywhere"
@@ -1976,7 +1976,7 @@ window.IFA_QUESTIONS = [
 "Aus dem Gehen, Standbein rutscht auf die 3-m-Angabelinie, danach Schlagen des Balles"
 ],
 "en": [
-"From a point on the playing surface, finishing in front of the 3 m service line",
+"From a point on the playing surface, finishing with the first ground contact behind the 3 m service line (outside the 3 m area)",
 "Outside the court, finishing in the 3 m area",
 "Run-up inside the court, jump, then first ground contact outside the court",
 "From walking, the standing leg slides onto the 3 m service line, then the ball is hit"
@@ -2846,10 +2846,10 @@ window.IFA_QUESTIONS = [
 "Nach dem Schlag landen mit einem Bein vor, mit dem zweiten Bein auf der Angabelinie"
 ],
 "en": [
-"Landing with one leg first on or behind the service line",
-"Landing after the hit with one leg in front of and one behind the service line at the same time",
-"Hitting and landing in front of the service line at the same time",
-"After the hit, landing with one leg in front of and the other on the service line"
+"Landing with one foot first on the service line or inside the 3 m area",
+"Landing after the hit with one foot on each side of the service line at the same time",
+"Hitting the ball and landing behind the service line (outside the 3 m area) at the same time",
+"After the hit, landing with one foot behind the service line (outside the 3 m area) and the other on the line"
 ]
 },
 "c": 0,
@@ -2876,9 +2876,9 @@ window.IFA_QUESTIONS = [
 "Auf der Angabelinie"
 ],
 "en": [
-"In front of the service line",
-"Behind the service line (in the 3 m area)",
-"Landing on and behind the service line at the same time",
+"Behind the service line (outside the 3 m area)",
+"Past the service line (inside the 3 m area)",
+"Landing on the service line and inside the 3 m area at the same time",
 "On the service line"
 ]
 },
@@ -4636,7 +4636,7 @@ window.IFA_QUESTIONS = [
 "scope": "ifa",
 "q": {
 "de": "Bei einer Angabe im Springen berührt der Anschläger den Boden erstmals hinter der Angabelinie. Wie entscheidest du?",
-"en": "On a jump service the server's first ground contact is behind the service line. What is your decision?"
+"en": "On a jump service the server's first ground contact is inside the 3 m area (past the service line). What is your decision?"
 },
 "a": {
 "de": [
@@ -4646,9 +4646,9 @@ window.IFA_QUESTIONS = [
 "Die Angabe ist zu wiederholen"
 ],
 "en": [
-"Fault – the first ground contact has to be in front of the service line",
+"Fault – the first ground contact has to be behind the service line (outside the 3 m area)",
 "Valid as long as the ball goes over the net",
-"Valid if at least one leg lands in front of the line",
+"Valid if at least one foot lands behind the line (outside the 3 m area)",
 "The service is to be replayed"
 ]
 },
@@ -4666,7 +4666,7 @@ window.IFA_QUESTIONS = [
 "scope": "ifa",
 "q": {
 "de": "Der Anschläger berührt den Boden gleichzeitig mit einem Bein vor und einem Bein hinter der Angabelinie. Wie entscheidest du?",
-"en": "The server touches the ground simultaneously with one leg in front of and one leg behind the service line. What is your decision?"
+"en": "The server touches the ground with both feet at the same time, one on each side of the service line. What is your decision?"
 },
 "a": {
 "de": [
@@ -4826,7 +4826,7 @@ window.IFA_QUESTIONS = [
 "Sobald der Gegner den Ball berührt hat"
 ],
 "en": [
-"Only once his first ground contact after the service is in front of the service line",
+"Only once his first ground contact after the service is behind the service line (outside the 3 m area)",
 "As soon as the ball has been hit",
 "Once the ball has crossed the net",
 "Once an opponent has touched the ball"

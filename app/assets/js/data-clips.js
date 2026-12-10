@@ -123,7 +123,7 @@ window.IFA_CLIPS = [
     q: { de: "Sprungangabe: Wie entscheidest du?", en: "Jump service: how do you rule?" },
     a: {
       de: ["Übertritt – die erste Bodenberührung erfolgt hinter der Angabelinie", "Regelgerecht – die Landung erfolgt vor der Angabelinie", "Fehler – eine Sprungangabe ist nicht erlaubt", "Wiederholung – der Anschläger hat die Angabe nicht angesagt"],
-      en: ["Foot fault – the first ground contact is behind the service line", "Legal – the landing is in front of the service line", "Fault – a jump service is not allowed", "Repeat – the server did not announce the service"]
+      en: ["Foot fault – the first ground contact is inside the 3 m area", "Legal – the landing is behind the service line (outside the 3 m area)", "Fault – a jump service is not allowed", "Repeat – the server did not announce the service"]
     },
     c: 1,
     ref: "Spielregeln 6.3 und 6.3.2, Erläuterung Angabe / Übertritt"
@@ -135,7 +135,7 @@ window.IFA_CLIPS = [
     q: { de: "Sprungangabe: Der Anschläger landet mit beiden Füßen gleichzeitig. Liegt ein Fehler vor?", en: "Jump service: the server lands on both feet at the same time. Is it a fault?" },
     a: {
       de: ["Ja – ein Fuß berührt den Boden hinter der Angabelinie", "Ja – bei einer Sprungangabe muss ein Fuß zuerst landen", "Nein – gleichzeitiges Landen mit einem Fuß vor und einem hinter der Linie ist kein Fehler", "Nein, aber die Angabe ist zu wiederholen"],
-      en: ["Yes – one foot touches the ground behind the service line", "Yes – on a jump service one foot must land first", "No – landing simultaneously with one foot in front of and one behind the line is not a fault", "No, but the service must be repeated"]
+      en: ["Yes – one foot touches the ground inside the 3 m area", "Yes – on a jump service one foot must land first", "No – landing simultaneously with one foot on each side of the line is not a fault", "No, but the service must be repeated"]
     },
     c: 2,
     ref: "Spielregeln 6.3, Erläuterung Angabe im Laufen, Springen, Stehen oder Gehen"

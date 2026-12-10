@@ -1140,7 +1140,7 @@ window.IFA_CONTENT = [
     "t": "note",
     "x": {
      "de": "Liegt, sitzt oder kniet ein Spieler, und spielt er aus dieser Position den Ball über die Leine, so ist das keine Angabe. Daher weder Fehler noch eröffneter Spielgang. Laufen und Springen sind jedoch nur zulässig, wenn die erste Bodenberührung nach der Angabe vor der Angabelinie erfolgt. Verlässt der Spieler im Zuge der Angabe mit dem Standbein den Boden, so muss die erste Bodenberührung vor der Angabelinie erfolgen. Gleichzeitige Bodenberührung mit einem Bein vor und einem Bein hinter der Angabelinie ist nicht als Fehler zu werten. Die Angabe im Stehen beinhaltet bereits die erste Bodenberührung, wenn die zweite Bodenberührung nicht durch das Standbein erfolgt. Eine Angabe aus dem Gehen führt zu einer Angabe im Stehen und ist daher nach Absatz 4 gültig.",
-     "en": "If a player lies, sits or kneels and plays the ball over the line from this position, this is not a valid service initiation. Therefore, play is stopped. No points are awarded and the service is re-attempted. Running and jumping, however, are permissible only if the first ground-contact after the service is in front of the service line. If a standing player has lost contact to the ground during the service, the first ground contact must be in front of the service line. If a player that has lost ground contact during his serve touches the ground simultaneously with both feet (one foot in front of the service line – the other behind) after the service – this is NOT regarded as a fault. A service by a standing player constitutes the initial ground contact if the stationary leg is not involved in the second ground contact. A service by a walking player leads to a service carried out standing and is therefore permissible according to paragraph three."
+     "en": "If a player lies, sits or kneels and plays the ball over the line from this position, this is not a valid service initiation. Therefore, play is stopped. No points are awarded and the service is re-attempted. Running and jumping, however, are permissible only if the first ground-contact after the service is behind the service line. If a standing player has lost contact to the ground during the service, the first ground contact must be behind the service line. If a player that has lost ground contact during his serve touches the ground simultaneously with both feet (one foot in front of the service line – the other behind) after the service – this is NOT regarded as a fault. A service by a standing player constitutes the initial ground contact if the stationary leg is not involved in the second ground contact. A service by a walking player leads to a service carried out standing and is therefore permissible according to paragraph three."
     },
     "h": {
      "de": "Erläuterung Angabe im Laufen, Springen, Stehen oder Gehen",
@@ -1151,7 +1151,7 @@ window.IFA_CONTENT = [
     "t": "note",
     "x": {
      "de": "Vereinfacht gesagt, darf der 3m-Raum (inkl. Angabelinie) erst dann betreten werden, wenn der Ball geschlagen wurde, und nach dem Schlagen des Balles ein Bodenkontakt vor der Angabelinie erfolgt ist.",
-     "en": "To put it simply, the 3m area (including the service line) may only be entered when the ball has been hit and after hitting the ball there has been contact with the ground in front of the service line."
+     "en": "To put it simply, the 3m area (including the service line) may only be entered when the ball has been hit and after hitting the ball there has been contact with the ground behind the service line."
     },
     "h": {
      "de": "Erläuterung Angabe / Übertritt",
@@ -1171,7 +1171,7 @@ window.IFA_CONTENT = [
     "n": "6.3.2",
     "x": {
      "de": "Die Angabelinie, der Raum zwischen Mittel- und Angabelinie und der Boden außerhalb des Spielfeldes dürfen vom Anschläger erst dann betreten werden, wenn seine erste Bodenberührung nach der Angabe vor der Angabelinie erfolgt ist.",
-     "en": "The service line, the space between central and service line and the buffer zone must not be stepped on by the server prior to the first ground contact after the service in front of the service line."
+     "en": "The service line, the space between central and service line and the buffer zone must not be stepped on by the server prior to the first ground contact after the service behind the service line."
     }
    },
    {
@@ -1244,7 +1244,7 @@ window.IFA_CONTENT = [
     },
     "x": {
      "de": "Standbein bleibt fest am Boden: etwa 3 bis 5 m hinter der Mittellinie, dicht an der äußeren Begrenzung. Übertritt, Band und erste Ballberührung sind mit minimaler Kopfbewegung zu erfassen.\n\nSprungangabe mit Anlauf: derselbe Standort. Der Ball hat nach der Landung meist schon das Band überschritten, beides ist gleichzeitig zu sehen.\n\nAnschläger hüpft nach vorn und landet dicht vor oder auf der Angabelinie: Standort nahe der 3-m-Linie. Nachteil ist die schnelle Kopfdrehung vom Fuß über das Band bis zur ersten Boden- oder Gegnerberührung.",
-     "en": "Standing leg stays firmly on the ground: about 3 to 5 m behind the centre line, close to the outer boundary. Foot fault, net and first contact can then be taken in with minimal head movement.\n\nJump service with a run-up: the same position. By the time the server lands the ball has usually already crossed the net, so both can be seen at once.\n\nServer hops forward and lands close to or on the service line: position near the 3 m line. The drawback is the quick turn of the head from the foot across the net to the first contact with the ground or an opponent."
+     "en": "Standing leg stays firmly on the ground: about 3 to 5 m from the centre line on the server's side, close to the outer boundary. Foot fault, net and first contact can then be taken in with minimal head movement.\n\nJump service with a run-up: the same position. By the time the server lands the ball has usually already crossed the net, so both can be seen at once.\n\nServer hops forward and lands close to or on the service line: position near the 3 m line. The drawback is the quick turn of the head from the foot across the net to the first contact with the ground or an opponent."
     },
     "origin": "ppt"
    },

@@ -253,11 +253,11 @@ fachlich noch nicht abgenommen; maßgeblich ist der deutsche Wortlaut.
 ### IFA-C-016
 
 **Bei einer Angabe im Springen berührt der Anschläger den Boden erstmals hinter der Angabelinie. Wie entscheidest du?**  
-*On a jump service the server's first ground contact is behind the service line. What is your decision?*
+*On a jump service the server's first ground contact is inside the 3 m area (past the service line). What is your decision?*
 
-- [x] **Fehler – die erste Bodenberührung muss vor der Angabelinie erfolgen**  —  *Fault – the first ground contact has to be in front of the service line*
+- [x] **Fehler – die erste Bodenberührung muss vor der Angabelinie erfolgen**  —  *Fault – the first ground contact has to be behind the service line (outside the 3 m area)*
 - [ ] Gültig, solange der Ball über die Leine geht  —  *Valid as long as the ball goes over the net*
-- [ ] Gültig, wenn wenigstens ein Bein vor der Linie aufkommt  —  *Valid if at least one leg lands in front of the line*
+- [ ] Gültig, wenn wenigstens ein Bein vor der Linie aufkommt  —  *Valid if at least one foot lands behind the line (outside the 3 m area)*
 - [ ] Die Angabe ist zu wiederholen  —  *The service is to be replayed*
 
 *Fundstelle:* Spielregeln 6.3, Erläuterung Angabe im Laufen, Springen, Stehen oder Gehen
@@ -297,7 +297,7 @@ fachlich noch nicht abgenommen; maßgeblich ist der deutsche Wortlaut.
 **Ab wann darf der Anschläger den Raum zwischen Mittel- und Angabelinie betreten?**  
 *From what moment may the server enter the area between the centre line and the service line?*
 
-- [x] **Erst wenn seine erste Bodenberührung nach der Angabe vor der Angabelinie erfolgt ist**  —  *Only once his first ground contact after the service is in front of the service line*
+- [x] **Erst wenn seine erste Bodenberührung nach der Angabe vor der Angabelinie erfolgt ist**  —  *Only once his first ground contact after the service is behind the service line (outside the 3 m area)*
 - [ ] Sobald der Ball geschlagen ist  —  *As soon as the ball has been hit*
 - [ ] Sobald der Ball die Leine überquert hat  —  *Once the ball has crossed the net*
 - [ ] Sobald der Gegner den Ball berührt hat  —  *Once an opponent has touched the ball*
@@ -787,7 +787,7 @@ fachlich noch nicht abgenommen; maßgeblich ist der deutsche Wortlaut.
 ### IFA-A-019
 
 **Der Anschläger berührt den Boden gleichzeitig mit einem Bein vor und einem Bein hinter der Angabelinie. Wie entscheidest du?**  
-*The server touches the ground simultaneously with one leg in front of and one leg behind the service line. What is your decision?*
+*The server touches the ground with both feet at the same time, one on each side of the service line. What is your decision?*
 
 - [x] **Kein Fehler**  —  *No fault*
 - [ ] Fehler wegen Übertritts  —  *Fault for a foot fault*

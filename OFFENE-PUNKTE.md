@@ -282,11 +282,21 @@ Spec: `docs/superpowers/specs/2026-10-25-pruefnachweis-design.md`.
       gäbe es nur eine inoffizielle Fassung.
 
 - [x] ~~**Englischer Regeltext 6.3 / 6.3.2: „behind the service line“.**~~ Am 25. Oktober
-      2026 von Toby bestätigt: Die englische Ausgabe 2025 übersetzt „vor der Angabelinie“
-      falsch mit „behind the service line“. Gemeint ist die Seite zur Mittellinie hin –
-      „in front of“. Die IFA korrigiert den Regeltext. Die App weicht bewusst ab und
-      verwendet in Kapitel 6 und in den Fragen „in front of the service line“;
-      `bilingual.test.js` hält das fest.
+      2026 als Fehlübersetzung eingestuft und auf „in front of“ geändert – am 25. November
+      2026 zurückgenommen. „Vor der Angabelinie“ ist die Seite außerhalb des 3-m-Raums
+      (von der Mittellinie weg). Englische Muttersprachler sagen dafür „behind the service
+      line“ (die Linie noch nicht überschritten); „in front of the line“ lesen sie als Seite
+      zum Netz hin, also als Übertritt. Der offizielle IFA-Wortlaut ist damit richtig.
+      Die App verwendet wieder „behind“ und in eigenen Texten zusätzlich „(outside the 3 m
+      area)“ bzw. „inside the 3 m area“ und „one foot on each side of the line“.
+      Bewusste Abweichung: Die IFA-Erläuterung „Angabe / Übertritt“ schreibt selbst
+      „in front of the service line“ und widerspricht damit 6.3.2 – die App schreibt dort
+      „behind“. `bilingual.test.js` verbietet „in front of the service line“ in Kapitel 6
+      und in den Fragen.
+
+- [ ] **IFA informieren:** Falls am 25. Oktober eine Korrektur von 6.3/6.3.2 auf
+      „in front of“ angeregt wurde, zurückziehen. Stattdessen anregen, die Erläuterung
+      „Angabe / Übertritt“ (Training Manual) an 6.3.2 anzugleichen: „behind the service line“.
 
 - [x] ~~**Eigenbeiträge zu Standort und Blickfolge fachlich freigeben.**~~ Erledigt am
       5. November 2026: Die elf Blöcke (Kapitel 6, 7 und 9) sind als Beiträge der IFA markiert,

@@ -127,14 +127,19 @@ console.log('\n== Anzeige im Browser-DOM ==');
      (mr?' ('+mr[0].trim().slice(0,70)+')':''));
 }
 
-console.log('\n== Bewusste Abweichung vom offiziellen Englisch ==');
+console.log('\n== Angabelinie: eindeutiges Englisch ==');
 {
-  /* Die englische Ausgabe 2025 verlangt in 6.3 und 6.3.2 die erste Bodenberuehrung
-     "behind the service line" – eine Fehluebersetzung des deutschen "vor der
-     Angabelinie". Die IFA korrigiert das; die App verwendet schon "in front of". */
-  const en=C.find(c=>c.id===6).blocks.map(b=>b.x&&b.x.en||'').join(' ');
-  ok(!/ground[ -]contact[^.]*behind the service line/i.test(en.replace(/one foot in front of the service line – the other behind/g,'')),
-     'Kapitel 6 englisch: erste Bodenberuehrung "in front of the service line"');
+  /* Deutsch "vor der Angabelinie" (ausserhalb des 3-m-Raums) heisst im Englischen
+     "behind the service line" – so steht es auch im offiziellen Regeltext 6.3/6.3.2.
+     Wörtlich "in front of the service line" lesen Muttersprachler als Seite zum Netz hin,
+     also genau umgekehrt. Erlaubt bleibt nur die symmetrische IFA-Klammer in 6.3. */
+  const IFA_KLAMMER=/one foot in front of the service line – the other behind/g;
+  const en=C.find(c=>c.id===6).blocks.map(b=>b.x&&b.x.en||'').join(' ').replace(IFA_KLAMMER,'');
+  ok(!/in front of the (3 m )?(service )?line/i.test(en),
+     'Kapitel 6 englisch: kein "in front of the service line"');
+  const qs=JSON.stringify(Q.concat(CL||[]).map(q=>[q.q&&q.q.en,q.a&&q.a.en]));
+  const m=qs.match(/[^"]*in front of the (3 m )?(service )?line[^"]*/i);
+  ok(!m,'Fragen und Videofragen englisch: kein "in front of the service line"'+(m?' ('+m[0].slice(0,70)+')':''));
 }
 
 console.log('\n'+pass+' bestanden, '+fail+' fehlgeschlagen');
